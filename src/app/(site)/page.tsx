@@ -59,8 +59,7 @@ export default function HomePage() {
       {/* The problem */}
       <section aria-labelledby="problem" className="relative overflow-hidden bg-ink py-20 text-paper md:py-28">
         <Reveal className="relative mx-auto max-w-6xl px-5 md:px-8">
-          <p data-reveal className="text-sm font-semibold text-signal">The problem</p>
-          <h2 id="problem" data-reveal className="mt-3 max-w-3xl text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] text-balance md:text-5xl">
+          <h2 id="problem" data-reveal className="max-w-3xl text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] text-balance md:text-5xl">
             Selling in the chat works. Getting paid in the chat is a gamble.
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
