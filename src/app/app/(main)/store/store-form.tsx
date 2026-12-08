@@ -52,10 +52,13 @@ export function StoreForm({
   const saved = state.ok && !dirty;
 
   return (
-    <div className="flex flex-col gap-8">
-      <Publish published={store.published} url={`${host}/s/${store.slug}`} hasProducts={productCount > 0} />
+    <div className="flex flex-col gap-8 xl:grid xl:grid-cols-[minmax(0,1fr)_280px] xl:items-start xl:gap-x-12 xl:gap-y-8">
+      <div className="xl:col-start-1">
+        <Publish published={store.published} url={`${host}/s/${store.slug}`} hasProducts={productCount > 0} />
+      </div>
 
-      <div className="mx-auto w-full max-w-[300px]">
+      {/* Laptops: pinned on the right while the form scrolls. */}
+      <div className="mx-auto w-full max-w-[300px] xl:sticky xl:top-10 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:max-w-none">
         <StorePreview
           theme={t}
           name={name}
@@ -74,7 +77,7 @@ export function StoreForm({
           action(fd);
         }}
         onChange={touch}
-        className="flex flex-col gap-8"
+        className="flex flex-col gap-8 xl:col-start-1"
         noValidate
       >
         <input type="hidden" name="theme" value={theme} />
@@ -83,7 +86,7 @@ export function StoreForm({
 
         <section className="flex flex-col gap-4">
           <h2 className="text-xl font-semibold tracking-[-0.01em]">Colour theme</h2>
-          <div role="radiogroup" aria-label="Colour theme" className="grid grid-cols-2 gap-3">
+          <div role="radiogroup" aria-label="Colour theme" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {THEMES.map((th) => {
               const on = th.slug === theme;
               return (
@@ -126,25 +129,28 @@ export function StoreForm({
 
         <section className="flex flex-col gap-5">
           <h2 className="text-xl font-semibold tracking-[-0.01em]">Logo and cover</h2>
-          <div className="flex items-start gap-4">
+          <div className="flex flex-col gap-5 md:flex-row md:items-start">
+          <div className="flex items-start gap-4 md:w-56 md:shrink-0 md:flex-col md:gap-2">
             <SinglePhoto value={logo} onChange={(p) => { setLogo(p); touch(); }} onBusyChange={busy} shape="square" label="logo" />
-            <Hint className="pt-2">Square works best. It shows at the top of your store.</Hint>
+            <Hint className="pt-2 md:pt-0">Square works best. It shows at the top of your store.</Hint>
           </div>
-          <Field>
+          <Field className="md:flex-1">
             <SinglePhoto value={cover} onChange={(p) => { setCover(p); touch(); }} onBusyChange={busy} shape="wide" label="cover photo" />
             <Hint>A wide photo. Your store name sits on top of it.</Hint>
           </Field>
+          </div>
           <FieldError>{state.fields?.photos}</FieldError>
         </section>
 
         <section className="flex flex-col gap-5">
           <h2 className="text-xl font-semibold tracking-[-0.01em]">Details</h2>
+          <div className="grid gap-5 md:grid-cols-2">
           <Field>
             <Label htmlFor="name">Store name</Label>
             <Input id="name" name="name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} aria-invalid={Boolean(state.fields?.name) || undefined} />
             <FieldError>{state.fields?.name}</FieldError>
           </Field>
-          <Field>
+          <Field className="md:col-span-2">
             <Label htmlFor="about">About line</Label>
             <Textarea
               id="about"
@@ -170,11 +176,12 @@ export function StoreForm({
             <Input id="address" name="address" maxLength={200} placeholder="Moremi Hall, UNILAG" defaultValue={store.address} />
             <FieldError>{state.fields?.address}</FieldError>
           </Field>
+          </div>
         </section>
 
-        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-5 border-t border-border bg-background/95 px-5 py-3 backdrop-blur">
+        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 -mx-5 border-t border-border bg-background/95 px-5 py-3 backdrop-blur md:bottom-4 md:mx-0 md:flex md:items-center md:justify-end md:gap-4 md:rounded-2xl md:border md:bg-card/95 md:px-4 md:shadow-sm">
           <FieldError>{state.error}</FieldError>
-          <Button type="submit" size="touch" className="w-full" disabled={saving || uploads > 0}>
+          <Button type="submit" size="touch" className="w-full md:w-auto md:min-w-44" disabled={saving || uploads > 0}>
             {saving || uploads > 0 ? (
               <Loader2 className="animate-spin" aria-hidden />
             ) : saved ? (

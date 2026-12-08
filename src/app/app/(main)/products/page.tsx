@@ -59,7 +59,7 @@ export default async function ProductsPage() {
 
       <Link
         href="/app/products/categories"
-        className="mb-6 flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 transition-colors active:bg-muted"
+        className="mb-6 flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 transition-colors hover:border-ink/20 active:bg-muted md:max-w-md"
       >
         <Tags className="size-5 text-deep-sea" aria-hidden />
         <span className="flex-1">
@@ -87,9 +87,9 @@ export default async function ProductsPage() {
           {groups.map((g) => (
             <section key={g.key}>
               {g.title && <h2 className="mb-2 text-sm font-semibold text-muted-foreground">{g.title}</h2>}
-              <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+              <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card md:grid md:grid-cols-2 md:gap-3 md:divide-y-0 md:overflow-visible md:rounded-none md:border-0 md:bg-transparent xl:grid-cols-3">
                 {g.items.map((p) => (
-                  <li key={p.id}>
+                  <li key={p.id} className="md:overflow-hidden md:rounded-2xl md:border md:border-border md:bg-card md:transition-colors md:hover:border-ink/20">
                     <ProductRow p={p} />
                   </li>
                 ))}
@@ -127,9 +127,15 @@ function ProductRow({ p }: { p: Row }) {
           {stock.text}
           {p.variants.length > 0 && <span className="text-muted-foreground"> · {p.variants.length} options</span>}
         </span>
+        {p.hidden && (
+          <span className="mt-1 hidden w-fit items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground md:flex">
+            <EyeOff className="size-3.5" aria-hidden />
+            Hidden
+          </span>
+        )}
       </span>
       {p.hidden && (
-        <span className="flex shrink-0 items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
+        <span className="flex shrink-0 items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground md:hidden">
           <EyeOff className="size-3.5" aria-hidden />
           Hidden
         </span>

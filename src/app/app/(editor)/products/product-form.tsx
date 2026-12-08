@@ -56,14 +56,15 @@ export function ProductForm({
         value={JSON.stringify(variants.map((v) => ({ id: v.id, label: v.label, stock: Number(v.stock || 0) })))}
       />
 
-      <div className="flex flex-col gap-7 px-5 pt-5 pb-32">
-        <Field>
+      <div className="flex flex-col gap-7 px-5 pt-5 pb-8 md:px-4 md:pt-8 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
+        <Field className="lg:sticky lg:top-24">
           <Label>Photos</Label>
           <PhotoGrid value={photos} onChange={setPhotos} onBusyChange={setUploading} />
           <Hint>The first photo is the one buyers see first.</Hint>
           <FieldError>{state.fields?.photos}</FieldError>
         </Field>
 
+        <div className="flex flex-col gap-7">
         <Field>
           <Label htmlFor="name">Name</Label>
           <Input
@@ -230,12 +231,14 @@ export function ProductForm({
             <Switch checked={hidden} onChange={setHidden} label="Hide from my store" />
           </label>
         )}
+        </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-        <div className="mx-auto flex max-w-md flex-col gap-2 px-5 py-3">
+      {/* Follows the form: stuck to the bottom of the screen while it scrolls. */}
+      <div className="sticky bottom-0 z-30 mt-auto border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+        <div className="mx-auto flex max-w-md flex-col gap-2 px-5 py-3 md:max-w-none md:flex-row md:items-center md:justify-end md:gap-4 md:px-4">
           <FieldError>{state.error}</FieldError>
-          <Button type="submit" size="touch" className="w-full" disabled={saving || uploading}>
+          <Button type="submit" size="touch" className="w-full md:w-auto md:min-w-44" disabled={saving || uploading}>
             {(saving || uploading) && <Loader2 className="animate-spin" aria-hidden />}
             {uploading ? "Uploading photos…" : product ? "Save changes" : "Add product"}
           </Button>

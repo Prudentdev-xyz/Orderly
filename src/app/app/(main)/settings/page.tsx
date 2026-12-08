@@ -20,6 +20,7 @@ export default async function SettingsPage() {
     <>
       <PageHeader title="Settings" />
 
+      <div className="lg:grid lg:grid-cols-2 lg:gap-6">
       <Card title="You">
         <Row label="Name" value={seller.name} />
         {email && <Row label="Signed in as" value={email} />}
@@ -41,7 +42,9 @@ export default async function SettingsPage() {
         )}
       </Card>
 
-      <form action="/auth/signout" method="post" className="mt-2">
+      </div>
+
+      <form action="/auth/signout" method="post" className="mt-2 md:hidden">
         <Button type="submit" variant="outline" size="touch" className="w-full bg-card">
           <LogOut aria-hidden />
           Sign out

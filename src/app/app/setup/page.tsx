@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Set up your shop" };
 
 export default function SetupPage() {
   return (
-    <main className="mx-auto w-full max-w-md flex-1 px-6 pt-8 pb-12">
+    <main className="mx-auto w-full max-w-md flex-1 px-6 pt-8 pb-12 md:my-12 md:max-w-xl md:flex-none md:rounded-3xl md:border md:border-border md:bg-card md:p-12">
       <OrderlyLogo size={32} />
       <h1 className="mt-8 text-[28px] leading-[34px] font-semibold tracking-[-0.02em]">
         Set up your shop

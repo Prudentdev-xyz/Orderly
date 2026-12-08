@@ -12,7 +12,7 @@ export function EditorHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-background/95 px-2 backdrop-blur">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-border bg-background/95 px-2 backdrop-blur md:h-20 md:px-0">
       <Link
         href={back}
         aria-label="Back"

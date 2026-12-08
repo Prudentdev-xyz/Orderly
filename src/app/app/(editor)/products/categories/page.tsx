@@ -19,7 +19,7 @@ export default async function CategoriesPage() {
   return (
     <>
       <EditorHeader title="Categories" back="/app/products" />
-      <div className="flex flex-col gap-2 px-5 pt-5 pb-10">
+      <div className="flex w-full flex-col gap-2 px-5 pt-5 pb-10 md:max-w-2xl md:px-4 md:pt-8">
         <p className="text-base text-muted-foreground">
           Categories are the tabs on your store page, in this order.
         </p>

@@ -52,7 +52,8 @@ export default async function HomePage() {
     <>
       <PageHeader eyebrow={`Hi, ${firstName}`} title={store.name} />
 
-      <section className="rounded-3xl bg-ink p-5 text-paper">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-10">
+      <section className="rounded-3xl bg-ink p-5 text-paper md:p-7">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-semibold text-sky">Your store link</p>
           <span
@@ -70,7 +71,7 @@ export default async function HomePage() {
         <CopyLink url={storeUrl} title={store.name} />
       </section>
 
-      <section className="mt-8">
+      <section>
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="text-xl leading-7 font-semibold tracking-[-0.01em]">Get your store ready</h2>
           <span className="tabular text-sm text-muted-foreground">
@@ -82,7 +83,7 @@ export default async function HomePage() {
             <li key={s.title}>
               <Link
                 href={s.href}
-                className="flex min-h-18 items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors active:bg-muted"
+                className="flex min-h-18 items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-ink/20 active:bg-muted"
               >
                 <span
                   className={cn(
@@ -104,6 +105,7 @@ export default async function HomePage() {
           ))}
         </ol>
       </section>
+      </div>
     </>
   );
 }
