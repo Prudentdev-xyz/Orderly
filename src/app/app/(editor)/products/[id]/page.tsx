@@ -4,6 +4,9 @@ import { requireSeller } from "@/lib/auth";
 import { EditorHeader } from "@/components/editor-header";
 import { ProductForm } from "../product-form";
 import { DeleteProduct } from "./delete-product";
+import { ShareProduct } from "./share-product";
+import { SITE_URL, productPath } from "@/lib/seo";
+import { formatNaira } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Edit product" };
 
@@ -30,6 +33,13 @@ export default async function EditProductPage({ params }: PageProps<"/app/produc
         title={product.name}
         back="/app/products"
         action={<DeleteProduct id={product.id} name={product.name} />}
+      />
+      <ShareProduct
+        url={`${SITE_URL}${productPath(store.slug, product.name, product.id)}`}
+        name={product.name}
+        price={formatNaira(product.price_kobo)}
+        storeName={store.name}
+        visible={store.published && !product.hidden}
       />
       <ProductForm
         categories={categories ?? []}
