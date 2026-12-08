@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/seo";
 
 // Geist for headings and body, Geist Mono for order numbers, amounts in
 // tables, codes and labels (Docs/Brand.md section 5). Self-hosted by
@@ -21,13 +22,25 @@ const geistMono = Geist_Mono({
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
 });
 
+const description =
+  "Orderly gives Instagram and WhatsApp sellers a store link, order links buyers pay in the chat, verified payments and stock that keeps itself.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Orderly",
+    default: "Orderly: sell in the chat, get paid safely",
     template: "%s · Orderly",
   },
-  description:
-    "Take the order in the chat, get paid safely, and let stock keep itself.",
+  description,
+  applicationName: "Orderly",
+  openGraph: {
+    type: "website",
+    siteName: "Orderly",
+    locale: "en_NG",
+    title: "Orderly: sell in the chat, get paid safely",
+    description,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -39,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en-NG" className={`${geist.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

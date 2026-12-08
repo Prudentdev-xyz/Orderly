@@ -6,6 +6,7 @@ import { ImageIcon, SearchX } from "lucide-react";
 import { cn } from "cn";
 import { formatNaira } from "@/lib/format";
 import type { PublicProduct } from "@/lib/storefront";
+import { productPath } from "@/lib/seo";
 import { useStore } from "./store-context";
 
 const LOW = 3;
@@ -92,7 +93,7 @@ export function Catalog({
         <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:mt-6 md:gap-x-5 md:gap-y-9 lg:grid-cols-4">
           {shown.map((p, i) => (
             <li key={p.id}>
-              <ProductCard p={p} href={`/s/${slug}/p/${p.id}`} eager={i < 4} />
+              <ProductCard p={p} href={productPath(slug, p.name, p.id)} eager={i < 4} />
             </li>
           ))}
         </ul>
@@ -110,7 +111,7 @@ function ProductCard({ p, href, eager }: { p: PublicProduct; href: string; eager
           // eslint-disable-next-line @next/next/no-img-element -- compressed on upload
           <img
             src={p.photos[0]}
-            alt=""
+            alt={p.name}
             loading={eager ? "eager" : "lazy"}
             className={cn(
               "absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]",

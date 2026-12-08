@@ -107,19 +107,29 @@ export async function getStore(slug: string): Promise<PublicStore | null> {
   };
 }
 
-// Live store links, so Next.js can prepare their pages and link previews
-// ahead of time. Stores that go live later are built on their first visit.
-export async function listLiveStores(): Promise<{ slug: string; productIds: string[] }[]> {
+// Live stores and their visible products, for the sitemap and so Next.js can
+// prepare their pages ahead of time. Stores that go live later are built on
+// their first visit.
+export type LiveStore = {
+  slug: string;
+  updatedAt: string;
+  products: { id: string; name: string; updatedAt: string; photo: string | null }[];
+};
+
+export async function listLiveStores(): Promise<LiveStore[]> {
   "use cache";
   cacheTag("stores:live");
   cacheLife("hours");
   const { data } = await publicClient()
     .from("stores")
-    .select("slug, products(id)")
+    .select("slug, updated_at, products(id, name, updated_at, photos)")
     .eq("published", true)
-    .limit(200);
+    .limit(500);
   return (data ?? []).map((s) => ({
     slug: s.slug,
-    productIds: ((s.products ?? []) as { id: string }[]).map((p) => p.id),
+    updatedAt: s.updated_at,
+    products: ((s.products ?? []) as { id: string; name: string; updated_at: string; photos: string[] | null }[]).map(
+      (p) => ({ id: p.id, name: p.name, updatedAt: p.updated_at, photo: mediaUrl(p.photos?.[0]) }),
+    ),
   }));
 }

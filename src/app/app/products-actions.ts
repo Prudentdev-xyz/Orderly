@@ -116,6 +116,7 @@ export async function saveProduct(
 
   revalidatePath("/app", "layout");
   updateTag(storeTag(store.slug));
+  updateTag("stores:live");
   redirect("/app/products");
 }
 
@@ -137,6 +138,7 @@ export async function deleteProduct(id: string): Promise<DeleteResult> {
   if ((data.photos as string[]).length) await supabase.storage.from("media").remove(data.photos as string[]);
   revalidatePath("/app", "layout");
   updateTag(storeTag(store.slug));
+  updateTag("stores:live");
   return { ok: true };
 }
 
@@ -173,6 +175,7 @@ export async function addCategory(name: string): Promise<CategoryResult> {
   if (error) return categoryError(error.code);
   revalidatePath("/app", "layout");
   updateTag(storeTag(store.slug));
+  updateTag("stores:live");
   return { ok: true };
 }
 
@@ -185,6 +188,7 @@ export async function renameCategory(id: string, name: string): Promise<Category
   if (error) return categoryError(error.code);
   revalidatePath("/app", "layout");
   updateTag(storeTag(store.slug));
+  updateTag("stores:live");
   return { ok: true };
 }
 
@@ -198,6 +202,7 @@ export async function reorderCategories(ids: string[]): Promise<CategoryResult> 
   }
   revalidatePath("/app", "layout");
   updateTag(storeTag(store.slug));
+  updateTag("stores:live");
   return { ok: true };
 }
 
@@ -209,6 +214,7 @@ export async function deleteCategory(id: string): Promise<CategoryResult> {
   if (error) return categoryError(error.code);
   revalidatePath("/app", "layout");
   updateTag(storeTag(store.slug));
+  updateTag("stores:live");
   return { ok: true };
 }
 

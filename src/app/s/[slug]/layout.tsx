@@ -5,36 +5,39 @@ import { MessageCircle } from "lucide-react";
 import { getStore, listLiveStores } from "@/lib/storefront";
 import { getTheme, themeVars } from "@/lib/themes";
 import { whatsappLink } from "@/lib/whatsapp";
+import { SITE_URL, storePath } from "@/lib/seo";
 import { StoreProvider } from "./store-context";
 import { StoreHeader } from "./store-header";
 import { StoreFooter } from "./store-footer";
 import { CartDrawer } from "./cart-drawer";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://orderly-ecru.vercel.app";
-
-// Link previews in WhatsApp and Instagram: store name, about line, and the
-// cover photo (or logo) as the picture.
 export async function generateStaticParams() {
   return (await listLiveStores()).map((s) => ({ slug: s.slug }));
 }
 
+// Search results and link previews in WhatsApp and Instagram: store name,
+// about line, and the cover photo (or logo) as the picture.
 export async function generateMetadata({ params }: LayoutProps<"/s/[slug]">): Promise<Metadata> {
   "use cache";
   const { slug } = await params;
   const store = await getStore(slug);
   if (!store) return { title: "Store not found", robots: { index: false } };
-  const description = store.about || `Shop ${store.name} and order on WhatsApp.`;
+  const description = store.about
+    ? `${store.about} Shop ${store.name} online and order on WhatsApp.`
+    : `Shop ${store.name} online: ${store.products.length} products. Order and pay on WhatsApp.`;
   const image = store.coverUrl ?? store.logoUrl;
+  const url = `${SITE_URL}${storePath(store.slug)}`;
   return {
-    title: { absolute: store.name, template: `%s · ${store.name}` },
-    description,
-    alternates: { canonical: `${SITE}/s/${store.slug}` },
+    title: { absolute: `${store.name} · Shop online`, template: `%s · ${store.name}` },
+    description: description.slice(0, 300),
+    alternates: { canonical: url },
     openGraph: {
       type: "website",
       siteName: store.name,
       title: store.name,
       description,
-      url: `${SITE}/s/${store.slug}`,
+      url,
+      locale: "en_NG",
       images: image ? [{ url: image, alt: store.name }] : undefined,
     },
     twitter: { card: image ? "summary_large_image" : "summary", title: store.name, description },
@@ -55,7 +58,7 @@ async function StoreFrame({ params, children }: { params: Promise<{ slug: string
   if (!store) notFound();
   const theme = getTheme(store.theme);
   const vars = themeVars(theme);
-  const storeUrl = `${SITE}/s/${store.slug}`;
+  const storeUrl = `${SITE_URL}${storePath(store.slug)}`;
   const chat = whatsappLink(store.whatsapp, `Hi ${store.name}, I'm on your store: ${storeUrl}`);
 
   return (

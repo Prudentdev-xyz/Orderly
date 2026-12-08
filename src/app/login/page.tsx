@@ -6,6 +6,7 @@ import { LoginForm } from "./login-form";
 
 export const metadata: Metadata = {
   title: "Sign in",
+  robots: { index: false, follow: true },
 };
 
 export default function LoginPage() {
