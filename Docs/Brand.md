@@ -2,7 +2,7 @@
 
 How Orderly looks, sounds and behaves, everywhere the Orderly name appears. This covers the seller app, the login screens, the buyer order page, the "Powered by Orderly" line, the exhibition stand and anything we post.
 
-> Status: v0.1, December 2026. The palette is final from the design file. The name is still a placeholder until trademark and domain checks are done (see the [Product Specification](Product%20Description.md), section 18). The logo and typeface are not designed yet; this doc says what they need to do.
+> Status: v1.0, December 2026. Logo, colour, type, pattern and usage rules are final, from the brand identity guide in [`brand-identity/`](brand-identity/) (open `Orderly Brand Identity.dc.html`). Where this doc and that guide differ, the guide wins. The name is still a placeholder until trademark and domain checks are done (see the [Product Specification](Product%20Description.md), section 18).
 
 ---
 
@@ -61,57 +61,82 @@ The buyer order page is where Orderly's own brand matters most, because a nervou
 
 ---
 
-## 3. Name and wordmark
+## 3. Logo and wordmark
 
 ### The name
 
-- Write it **Orderly**: capital O, one word, no space and no symbols.
+- In running text write it **Orderly**: capital O, one word, no space and no symbols.
 - Do not write ORDERLY in running text, or "Order-ly" or "OrderLy".
 - The name is a placeholder until checks are done. Keep it out of anything that is hard to change (printed banners, paid domains) until it is confirmed.
 
-### Wordmark (to design)
+### Logo mark: the Awning Check
 
-No logo exists yet. When it is made, it must:
+A cyan tile that is also a small shopfront. Every seller on Orderly gets their own shop, and every order in it is checked before it counts as Paid.
 
-- Read clearly at 16 px tall (the "Powered by" line and the phone app icon).
-- Work in one colour: Ink on light, Paper on dark, and also in Signal Cyan on Ink.
-- Have a square mark (an app icon and favicon) that works at 32 px.
-- Avoid a shopping bag, a cart or a padlock. Those are what every shop and payment app uses.
+| Part | What it is |
+|---|---|
+| Awning | Four scallops across the top. The seller's own shop, without a cart or bag |
+| Check | One bold stroke with round ends. The order is verified and Paid |
+| Floor | A curved Navy Black and Deep Blue base that grounds the shop and rises to the right |
+| Construction | 64-unit grid. Corner radius 22.5% (14.4 units). Check stroke 8 units. Cyan tile, Navy details |
 
-**Direction to explore:** the rounded chevron bands from the palette artwork (`Pallette.svg`) read as forward movement, like an order moving from chat to paid. A single rounded chevron, or an "O" built from one, would tie the mark to that artwork.
+In code: `src/components/brand/orderly-logo.tsx` (`<OrderlyMark>` and `<OrderlyLogo>`). Never redraw it by hand.
+
+### Wordmark
+
+Set in **Geist SemiBold (600), tracking −3.5%**. Lowercase **orderly** is the primary wordmark: approachable without being casual. The capitalised **Orderly** is for legal lines, invoices and running text.
+
+### Lockups and colour variants
+
+Horizontal (mark left of the word) is the default. Stacked (mark above the word) is for square spaces.
+
+| Variant | Tile, details, word | Use on |
+|---|---|---|
+| `color-light` (full colour) | Cyan tile, Navy details, Navy word | Off-white and other light grounds. **Default** |
+| `color-dark` (full colour) | Cyan tile, Navy details, Off-white word | Navy Black and other dark grounds |
+| `dark` (all-dark) | Navy tile, details cut out, Navy word | Light grounds only, and on Cyan |
+| `white` (all-white) | Off-white tile, details cut out, Off-white word | Dark grounds only, and on Deep Blue |
+| `cyan` (single-cyan) | Cyan tile, Navy details, Cyan word | Navy Black |
+| `cyan-light` (single-cyan) | Cyan tile, details cut out, Cyan word | Off-white. Never on light blues |
+
+### App icon, favicon and social avatar
+
+- **The mark is the icon.** It is already a rounded tile, so the app icon and favicon use it unchanged at every size (512, 180, 64, 32 and 16 px). In code: `src/app/icon.svg` and `src/app/apple-icon.png` (180 px, square, iOS rounds it).
+- **Social avatar** (WhatsApp, Instagram): export at 640 × 640 in the round crop. Primary is Cyan (`color-light`), alternate is Navy (`navy`: Navy tile, Cyan details, Sky Blue band). The round crop keeps the middle scallops, the check and the floor.
+- **Cover banner** (social pages): 1500 × 500 on Navy Black. Logo and line in the left half, the swoosh on the right, clear of the avatar overlap at bottom left. Line: "Turn chats into paid orders." Sub-line: "Orders, payments, stock and your store in one app."
 
 ### Clear space and minimum size
 
-- Clear space around the wordmark: at least the height of the "O" on every side.
-- Minimum size: 16 px tall on screen, 6 mm in print.
+- Clear space: **x = half the mark height** on all sides. Keep it free of text, edges and other logos.
+- Minimum size: horizontal 24 px mark height (25 mm wide in print); stacked 40 px mark height (15 mm in print); mark alone 16 px.
+
+### Logo don'ts
+
+- Don't stretch or squash it.
+- Don't rotate or tilt it.
+- Don't put the cyan logo on light blues (Sky Blue, Pale Cyan).
+- Don't put white text on Cyan (1.9:1).
 
 ---
 
 ## 4. Colour
 
-### 4.1 Core palette
+### 4.1 Colour roles
 
-These six colours are the brand palette from the design file.
+Eight colours, named as in the brand identity guide. The Tailwind token names in code are in brackets.
 
-| Swatch | Name | Hex | Role |
-|---|---|---|---|
-| ![#00C7FF](https://placehold.co/24x24/00C7FF/00C7FF.png) | **Signal Cyan** | `#00C7FF` | The brand colour. Primary buttons, the active tab, focus rings, highlights, and the Paid moment |
-| ![#05131C](https://placehold.co/24x24/05131C/05131C.png) | **Ink** | `#05131C` | Main text on light screens, and the dark-mode background |
-| ![#161718](https://placehold.co/24x24/161718/161718.png) | **Graphite** | `#161718` | Cards and raised surfaces in dark mode; neutral dark sections |
-| ![#64DCEC](https://placehold.co/24x24/64DCEC/64DCEC.png) | **Aqua** | `#64DCEC` | Secondary accent: hover and pressed states, charts, illustration |
-| ![#D3F5FF](https://placehold.co/24x24/D3F5FF/D3F5FF.png) | **Mist** | `#D3F5FF` | Soft tinted backgrounds: selected rows, info banners, the empty state |
-| ![#FAFAFA](https://placehold.co/24x24/FAFAFA/FAFAFA.png) | **Paper** | `#FAFAFA` | The light-mode page background |
+| Swatch | Name | Hex | Role | Use |
+|---|---|---|---|---|
+| ![#00C7FF](https://placehold.co/24x24/00C7FF/00C7FF.png) | **Bright Cyan** (`signal`) | `#00C7FF` | Primary | Primary buttons, the logo tile, active states, links on dark. Text on it is always Navy Black |
+| ![#05131C](https://placehold.co/24x24/05131C/05131C.png) | **Navy Black** (`ink`) | `#05131C` | Primary dark | Body text on light, dark surfaces, headers, app icon background |
+| ![#003657](https://placehold.co/24x24/003657/003657.png) | **Deep Blue** (`deep-sea`) | `#003657` | Secondary | Floor band in the mark, headings, secondary surfaces, selected navigation, links on light |
+| ![#FAFAFA](https://placehold.co/24x24/FAFAFA/FAFAFA.png) | **Off-white** (`paper`) | `#FAFAFA` | Base | Main light background. Text and logo colour on dark surfaces |
+| ![#D3F5FF](https://placehold.co/24x24/D3F5FF/D3F5FF.png) | **Pale Cyan** (`mist`) | `#D3F5FF` | Tint | Info banners, selected rows, illustration base, quiet panels |
+| ![#8DDCFF](https://placehold.co/24x24/8DDCFF/8DDCFF.png) | **Sky Blue** (`sky`) | `#8DDCFF` | Support | Pattern bands, charts, secondary text on Navy |
+| ![#64DCEC](https://placehold.co/24x24/64DCEC/64DCEC.png) | **Soft Aqua** (`aqua`) | `#64DCEC` | Status | Paid and verified status chips, positive chart values |
+| ![#161718](https://placehold.co/24x24/161718/161718.png) | **Neutral Black** (`graphite`) | `#161718` | Neutral | Pattern depth, dark UI chrome, neutral body copy on light |
 
-### 4.2 Supporting colours (from the palette artwork)
-
-`Pallette.svg` also uses two extra colours. They are for illustration and marketing graphics, plus one important UI job for Deep Sea.
-
-| Swatch | Name | Hex | Role |
-|---|---|---|---|
-| ![#003657](https://placehold.co/24x24/003657/003657.png) | **Deep Sea** | `#003657` | Text links on light backgrounds, and the dark band in graphics |
-| ![#8DDCFF](https://placehold.co/24x24/8DDCFF/8DDCFF.png) | **Sky** | `#8DDCFF` | Graphics and illustration only |
-
-### 4.3 Readability rules (checked)
+### 4.2 Readability rules (checked)
 
 Contrast ratios were measured with the WCAG formula. Body text needs at least 4.5:1 (AA) and large text or icons at least 3:1.
 
@@ -122,7 +147,10 @@ Contrast ratios were measured with the WCAG formula. Body text needs at least 4.
 | **Ink on Signal Cyan** | **9.5 : 1** | **Primary button text** ✅ |
 | Signal Cyan on Ink | 9.5 : 1 | Links and accents in dark mode ✅ |
 | Signal Cyan on Graphite | 9.1 : 1 | Accents on dark cards ✅ |
-| Ink on Aqua | 11.6 : 1 | Text on Aqua chips ✅ |
+| Navy on Soft Aqua | 11.6 : 1 | Text on Paid chips ✅ |
+| Navy on Sky Blue | 12.4 : 1 | Text on Sky Blue ✅ |
+| Off-white on Deep Blue | 12.1 : 1 | Text on Deep Blue surfaces ✅ |
+| Bright Cyan on Deep Blue | 6.4 : 1 | Accents on Deep Blue ✅ |
 | Ink on Mist | 16.4 : 1 | Text on tinted banners ✅ |
 | Deep Sea on Paper | 12.1 : 1 | Text links on light screens ✅ |
 | Deep Sea on Mist | 11.0 : 1 | Links inside info banners ✅ |
@@ -132,7 +160,7 @@ Contrast ratios were measured with the WCAG formula. Body text needs at least 4.
 
 **The rule to remember:** Signal Cyan is a *background*, never a text colour on light screens. Buttons are cyan with **Ink** text. On light screens, links and cyan-feeling text use **Deep Sea**.
 
-### 4.4 Proportions
+### 4.3 Proportions
 
 Most of any screen is Paper (or Ink in dark mode). Cyan is the signal, so it stays rare.
 
@@ -142,7 +170,7 @@ Most of any screen is Paper (or Ink in dark mode). Cyan is the signal, so it sta
 
 If a screen has three cyan buttons, two of them are wrong. One primary action per screen.
 
-### 4.5 Order status colours
+### 4.4 Order status colours
 
 Order states need colours of their own that people read without thinking. The palette has none, so these are added and checked.
 
@@ -156,38 +184,35 @@ Order states need colours of their own that people read without thinking. The pa
 
 - Always pair a status colour with a **word** ("Paid", "Unpaid") and ideally an icon. Never colour alone, so colour-blind users are covered.
 - Put status text on Paper or white, not on Mist. The Unpaid amber drops to 4.4:1 on Mist.
-- **Paid** is the most important moment in the product. Use green for the word, and a short Signal Cyan flash or check animation for the moment it lands.
+- **Paid chips** use a Soft Aqua fill with Navy Black text (11.6:1), as in the brand guide. Paid text on its own (no chip) stays green `#0E7A4E`.
+- **Paid** is the most important moment in the product. A short Bright Cyan flash or check animation marks the moment it lands.
 
-### 4.6 Test mode
+### 4.5 Test mode
 
-During the exhibition every payment is in test mode, and the docs say to show that clearly. Use a slim amber (`#B45309` text on `#FFF7ED`, or `#FBBF24` on Ink) bar that reads **"Test mode: no real money moves"** at the top of the seller app and the buyer order page. Never style it in cyan, so it can't be mistaken for a brand element.
+Payments run in Paystack test mode during the exhibition, but the app shows **no** test mode bar or banner anywhere. Do not add one.
 
 ---
 
 ## 5. Typography
 
-### Typeface (proposal)
+### Typefaces
 
-**Plus Jakarta Sans** for everything: headings, body and numbers.
+- **Geist** for headings and body. Headings use negative tracking; body stays at 0.
+- **Geist Mono** for order numbers, amounts in tables, codes and labels.
+- Both are free (Open Font License) and self-hosted through `next/font`, so there are no extra requests on slow data.
+- Weights loaded: Geist 400, 500, 600, 700; Geist Mono 400, 500.
 
-- Free (Google Fonts, Open Font License), self-hosted through `next/font`, so there are no extra requests on slow data.
-- Friendly and modern without being childish. It holds up on cheap Android screens.
-- Has tabular figures for prices and totals.
-- Fallback stack: `"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`.
+### Type scale
 
-Load only the weights used: **400, 600 and 700**. One family keeps store and app pages light.
-
-### Type scale (mobile first)
-
-| Style | Size / line height | Weight | Use |
-|---|---|---|---|
-| Display | 32 / 38 | 700 | Totals on the Paid screen, the sales summary headline |
-| H1 | 24 / 30 | 700 | Screen titles |
-| H2 | 20 / 26 | 600 | Section titles |
-| H3 | 17 / 24 | 600 | Card titles, product names |
-| Body | 16 / 24 | 400 | Default text. Never smaller on inputs (stops iPhone zoom) |
-| Small | 14 / 20 | 400 | Helper text, timestamps |
-| Micro | 12 / 16 | 600 | Badges, the "Powered by" line. Use sparingly |
+| Style | Size / line height | Weight | Tracking | Use |
+|---|---|---|---|---|
+| Display | 56 / 60 | 600 | −3% | Marketing and the exhibition. On phones, 40 / 44 |
+| Heading 1 | 40 / 44 | 600 | −2.5% | Big headlines, the Paid total |
+| Heading 2 | 28 / 34 | 600 | −2% | Screen titles in the app |
+| Heading 3 | 20 / 28 | 600 | −1% | Section and card titles |
+| Body | 16 / 24 | 400 | 0 | Default text. Never smaller on inputs (stops iPhone zoom) |
+| Small | 14 / 20 | 400 | 0 | Helper text, timestamps |
+| Mono label | Geist Mono 13 / 18 | 500 | 0 | `ORDER #1042 · ₦24,500.00` |
 
 ### Money and numbers
 
@@ -240,7 +265,7 @@ Write the way the docs are written: short sentences, plain words, active voice. 
 
 ## 7. Shape, space and layout
 
-- **Corner radius:** 12 px on cards and buttons, 999 px (full pill) on status badges and chips, 20 px on sheets and modals. The rounded corners echo the chevron artwork.
+- **Corner radius:** 12 px on cards and buttons, 999 px (full pill) on status badges and chips, 20 px on sheets and modals. The rounded corners echo the logo tile.
 - **Spacing:** a 4 px base grid. Common steps are 4, 8, 12, 16, 24 and 32.
 - **Touch targets:** at least 44 by 44 px. Primary buttons are full width on mobile and 48 px tall.
 - **Layout:** mobile first, single column. Design for a 360 px wide Android screen before anything bigger.
@@ -256,11 +281,31 @@ Write the way the docs are written: short sentences, plain words, active voice. 
 - Outline by default, and filled only for the active tab.
 - Keep the same icon for the same idea everywhere: link, paid check, stock box, customer, POS.
 
-### Imagery
+### Pattern: the swoosh
+
+Four curved bands fanning out from one corner, each a flat fill in brand colour. Anchor it to a corner or edge, let it bleed off the frame, and keep text on the plain side. In code: `src/components/brand/swoosh.tsx`.
+
+| Tone | Bands, back to front | Ground |
+|---|---|---|
+| Dark | Neutral Black, Deep Blue, Sky Blue, Bright Cyan | Navy Black |
+| Light | Pale Cyan, Sky Blue, Deep Blue, Bright Cyan | Off-white |
+
+Use it on Orderly's own surfaces: the login header, the home page, social covers, the exhibition backdrop and slide covers. **Never** on a seller's store page or behind order details.
+
+### Empty states and illustration
+
+- Build illustrations only from swoosh bands and the mark. No people, products, carts or bags.
+- Two or three colours per scene: Pale Cyan base, Sky Blue and Deep Blue bands, Bright Cyan for one focus point.
+- Flat fills only. No outlines, gradients, shadows or texture.
+- Keep the illustration small, about 160 × 120 in-app, so the message leads.
+- Title says what is empty. One sentence says what to do next. One primary button. Example: **No orders yet** / "Share your order link in a chat. New orders will appear here." / **Copy order link**.
+
+In code: `src/components/brand/empty-state.tsx`.
+
+### Photos
 
 - **Real products, real sellers.** In marketing, show phones in hands, sneakers, fabric, bags and hostel corridors. No stock photos of people in suits.
-- **The chevron bands** from `Pallette.svg` are the brand's graphic motif. Use them for social banners, the exhibition backdrop, slide covers and the login screen background. Never use them on the store page or behind order details.
-- **Product photos** are the seller's, compressed before upload. Neutral placeholders only (Mist background with a Lucide image icon in Ink at 40%).
+- **Product photos** are the seller's, compressed before upload. Neutral placeholders only (Pale Cyan background with a Lucide image icon in Navy at 40%).
 
 ---
 
@@ -288,15 +333,17 @@ The full rules are in the Architecture doc, section 9. In short:
 | Focus ring | 2 px Signal Cyan, 2 px offset | 2 px Signal Cyan, 2 px offset |
 | Info banner | Mist background, Ink text, Deep Sea link | Graphite background, Paper text, Signal Cyan link |
 | Status badge | Status colour text on white, full pill | Status colour text on Graphite, full pill |
-| Test mode bar | Amber, see section 4.6 | Amber, see section 4.6 |
 
-### "Powered by Orderly" line (store footer)
+### "Powered by Orderly" badge (store footer)
 
-It has to sit quietly on all 10 seller themes, light and dark.
+A **28 px pill with its own background**, so it stays readable on any store colour.
 
-- Micro size (12 px, weight 600) in the **theme's own text colour at 60% opacity**. It never uses cyan, so it never clashes with a seller's theme.
-- Wording: "Powered by Orderly", linking to the Orderly home page.
-- Free plan only; removing it is a possible paid add-on (an open question in the spec).
+- Inside: the 14 px mark, then "Powered by **Orderly**" at 12 px ("Orderly" in 600).
+- **Light badge by default** (Off-white pill, Navy text, 1 px Navy 12% outline). **Dark badge on white or very light stores** (Navy pill, Off-white text, 1 px Off-white 16% outline).
+- Examples: white or cream store, dark badge; terracotta, green or black store, light badge.
+- Links to the Orderly home page. Free plan only; removing it is a possible paid add-on (an open question in the spec).
+
+In code: `src/components/brand/powered-by.tsx`.
 
 ---
 
@@ -324,8 +371,8 @@ For `app/globals.css`. Orderly's own screens use these. The store page swaps in 
   --color-danger: #C62828;
   --color-muted: #5B6670;
 
-  /* Type */
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Type: set by next/font in app/layout.tsx */
+  /* --font-sans is Geist, --font-mono is Geist Mono */
 
   /* Shape */
   --radius-card: 12px;
@@ -372,8 +419,8 @@ shadcn/ui reads `--primary` and `--primary-foreground`, so every shadcn button c
 | One primary (cyan) action per screen | Several cyan buttons competing |
 | Status as word plus colour plus icon | Status shown by colour alone |
 | Say Paid only after the provider confirms | Celebrate a browser redirect |
-| Keep Orderly colours out of seller store pages | Put the chevron artwork or cyan inside a store |
-| Show "Test mode" clearly in the demo | Let a test payment look like real money |
+| Keep Orderly colours out of seller store pages | Put the swoosh or cyan inside a store |
+| Say "test mode" out loud in the demo script | Add a test mode bar or banner to the app |
 | Plain words: order, link, paid, stock | Jargon: transaction, SKU, settlement |
 
 ---
@@ -382,12 +429,12 @@ shadcn/ui reads `--primary` and `--primary-foreground`, so every shadcn button c
 
 | File | What it is |
 |---|---|
-| `~/Downloads/Pallette.svg` | Palette artwork with the rounded chevron bands (1920 x 1080) |
-| `~/Downloads/LayiLabs/Rectangle 25.svg` | Graphite `#161718` swatch |
-| `~/Downloads/LayiLabs/Rectangle 26.svg` | Paper `#FAFAFA` swatch |
-| `~/Downloads/LayiLabs/Rectangle 27.svg` | Signal Cyan `#00C7FF` swatch |
-| `~/Downloads/LayiLabs/Rectangle 27-1.svg` | Mist `#D3F5FF` swatch |
-| `~/Downloads/LayiLabs/Rectangle 28.svg` | Aqua `#64DCEC` swatch |
-| `~/Downloads/LayiLabs/Rectangle 29.svg` | Ink `#05131C` swatch |
+| `Docs/brand-identity/Orderly Brand Identity.dc.html` | The brand identity guide v1.0 (logo, colour, type, pattern, usage). Opens in a browser next to `support.js` |
+| `Docs/brand-identity/OrderlyLogo.dc.html` | The logo component, with every variant, layout and shape |
+| `Docs/brand-identity/uploads/concept-j-awning-check-chosen.png` | The chosen concept: J, Awning Check |
+| `Docs/brand-identity/uploads/concept-h-swoosh-check.png` | The other shortlisted concept: H, Swoosh Check (not used) |
+| `src/components/brand/` | The logo, swoosh, empty state and "Powered by" badge as React components |
+| `src/app/icon.svg`, `src/app/apple-icon.png` | Favicon and Apple touch icon |
+| `~/Downloads/Pallette.svg` | The original palette artwork |
 
-Still to make: the wordmark, the square app icon and favicon, the share image for link previews (1200 x 630), and the final typeface decision.
+Still to make: the share image for link previews (1200 x 630) and the 640 x 640 social avatar exports.

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>body{margin:0;background:#FAFAFA;color:#05131C;font-family:'Geist',sans-serif;-webkit-font-smoothing:antialiased}a{color:#003657}a:hover{color:#05131C}*{box-sizing:border-box}</style>
+</helmet>
+<div style="min-height:100vh; background:#FAFAFA">
+
+<header style="position:relative; overflow:hidden; background:#05131C; color:#FAFAFA; padding:72px 32px 120px">
+  <svg viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" style="position:absolute; inset:0; width:100%; height:100%">
+    <path d="M480 400 C640 200 900 80 1200 60 L1200 140 C960 150 720 260 600 400 Z" fill="#161718"></path>
+    <path d="M600 400 C760 230 980 150 1200 140 L1200 240 C1020 240 840 300 740 400 Z" fill="#003657"></path>
+    <path d="M740 400 C860 300 1040 250 1200 240 L1200 330 C1080 330 960 360 880 400 Z" fill="#8DDCFF"></path>
+    <path d="M880 400 C980 350 1100 330 1200 330 L1200 400 Z" fill="#00C7FF"></path>
+  </svg>
+  <div style="position:relative; max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:40px">
+    <dc-import name="OrderlyLogo" variant="color-dark" size="64" word-case="{{ wordCase }}" hint-size="260px,64px"></dc-import>
+    <div style="display:flex; flex-direction:column; gap:12px; max-width:640px">
+      <h1 style="margin:0; font-size:56px; line-height:1.05; font-weight:600; letter-spacing:-0.03em">Brand identity</h1>
+      <p style="margin:0; font-size:20px; line-height:1.5; color:#D3F5FF; text-wrap:pretty">Logo, colour, type, pattern and usage rules for Orderly. Version 1.0, December 2026.</p>
+    </div>
+  </div>
+</header>
+
+<main style="max-width:1240px; margin:0 auto; padding:0 32px 120px; display:flex; flex-direction:column; gap:120px">
+<!-- 01 -->
+<section style="display:flex; flex-direction:column; gap:32px; padding-top:96px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">01 / Logo mark</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">The Awning Check</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718; text-wrap:pretty">A cyan tile that is also a small shopfront. Every seller on Orderly gets their own shop, and every order in it is checked before it counts as Paid.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px">
+    <div style="height:420px; border-radius:20px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><dc-import name="OrderlyLogo" layout="mark" size="280" hint-size="280px,280px"></dc-import></div>
+    <div style="height:420px; border-radius:20px; background:#05131C; display:grid; place-items:center"><dc-import name="OrderlyLogo" layout="mark" variant="color-dark" size="280" hint-size="280px,280px"></dc-import></div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px">
+    <div style="display:flex; flex-direction:column; gap:8px; padding:24px; border-radius:16px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">Awning</span><p style="margin:0; font-size:15px; line-height:1.55">Four scallops across the top. The seller's own shop, without a cart or bag.</p></div>
+    <div style="display:flex; flex-direction:column; gap:8px; padding:24px; border-radius:16px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">Check</span><p style="margin:0; font-size:15px; line-height:1.55">One bold stroke with round ends. The order is verified and Paid.</p></div>
+    <div style="display:flex; flex-direction:column; gap:8px; padding:24px; border-radius:16px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">Floor</span><p style="margin:0; font-size:15px; line-height:1.55">A curved Navy and Deep Blue base that grounds the shop and rises to the right.</p></div>
+    <div style="display:flex; flex-direction:column; gap:8px; padding:24px; border-radius:16px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)"><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">Construction</span><p style="margin:0; font-size:15px; line-height:1.55">64-unit grid. Corner radius 22.5%. Check stroke 8 units. Cyan tile, Navy details.</p></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section style="display:flex; flex-direction:column; gap:32px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">02 / Wordmark</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Set in Geist SemiBold</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">Geist 600, tracking −3.5%. Lowercase is the primary wordmark: approachable without being casual. The capitalised form is for legal lines, invoices and running text.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px">
+    <div style="display:flex; flex-direction:column; gap:24px; padding:40px; border-radius:20px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+      <span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">Primary · lowercase</span>
+      <span style="font-size:clamp(64px, 9vw, 128px); font-weight:600; letter-spacing:-0.035em; line-height:1">orderly</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:24px; padding:40px; border-radius:20px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+      <span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">Secondary · capitalised</span>
+      <span style="font-size:clamp(64px, 9vw, 128px); font-weight:600; letter-spacing:-0.035em; line-height:1">Orderly</span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section style="display:flex; flex-direction:column; gap:32px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">03 / Lockups</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Horizontal</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">All-dark is for light grounds only and all-white for dark grounds only. In single-colour versions the shop details are cut out of the tile.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px">
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:240px; border-radius:16px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="color-light" size="72" word-case="{{ wordCase }}" hint-size="280px,72px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">Full colour · on #FAFAFA</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:240px; border-radius:16px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="dark" size="72" word-case="{{ wordCase }}" hint-size="280px,72px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">All-dark · on #FAFAFA</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:240px; border-radius:16px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="cyan-light" size="72" word-case="{{ wordCase }}" hint-size="280px,72px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">Single-cyan · on #FAFAFA</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:240px; border-radius:16px; background:#05131C; display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="color-dark" size="72" word-case="{{ wordCase }}" hint-size="280px,72px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">Full colour · on #05131C</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:240px; border-radius:16px; background:#05131C; display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="white" size="72" word-case="{{ wordCase }}" hint-size="280px,72px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">All-white · on #05131C</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:240px; border-radius:16px; background:#05131C; display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="cyan" size="72" word-case="{{ wordCase }}" hint-size="280px,72px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">Single-cyan · on #05131C</span></div>
+  </div>
+  <h2 style="margin:24px 0 0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Stacked</h2>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px">
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:300px; border-radius:16px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><dc-import name="OrderlyLogo" layout="s" variant="color-light" size="112" word-case="{{ wordCase }}" hint-size="190px,190px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">Full colour · on #FAFAFA</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:300px; border-radius:16px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><dc-import name="OrderlyLogo" layout="s" variant="dark" size="112" word-case="{{ wordCase }}" hint-size="190px,190px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">All-dark · on #FAFAFA</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:300px; border-radius:16px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><dc-import name="OrderlyLogo" layout="s" variant="cyan-light" size="112" word-case="{{ wordCase }}" hint-size="190px,190px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">Single-cyan · on #FAFAFA</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:300px; border-radius:16px; background:#05131C; display:grid; place-items:center"><dc-import name="OrderlyLogo" layout="s" variant="color-dark" size="112" word-case="{{ wordCase }}" hint-size="190px,190px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">Full colour · on #05131C</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:300px; border-radius:16px; background:#05131C; display:grid; place-items:center"><dc-import name="OrderlyLogo" layout="s" variant="white" size="112" word-case="{{ wordCase }}" hint-size="190px,190px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">All-white · on #05131C</span></div>
+    <div style="display:flex; flex-direction:column; gap:10px"><div style="height:300px; border-radius:16px; background:#05131C; display:grid; place-items:center"><dc-import name="OrderlyLogo" layout="s" variant="cyan" size="112" word-case="{{ wordCase }}" hint-size="190px,190px"></dc-import></div><span style="font-family:'Geist Mono',monospace; font-size:12px">Single-cyan · on #05131C</span></div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section style="display:flex; flex-direction:column; gap:32px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">04 / App icon and favicon</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">The mark is the icon</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">The logo mark is already a rounded tile, so the app icon and favicon use it unchanged at every size.</p>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:40px; padding:48px; border-radius:20px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+    <div style="display:flex; flex-direction:column; gap:12px"><dc-import name="OrderlyLogo" layout="mark" size="256" hint-size="256px,256px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">512 px · shown at 50%</span></div>
+    <div style="display:flex; flex-direction:column; gap:12px"><dc-import name="OrderlyLogo" layout="mark" size="180" hint-size="180px,180px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">180 px</span></div>
+    <div style="display:flex; flex-direction:column; gap:12px"><dc-import name="OrderlyLogo" layout="mark" size="64" hint-size="64px,64px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">64 px</span></div>
+    <div style="display:flex; flex-direction:column; gap:12px"><dc-import name="OrderlyLogo" layout="mark" size="32" hint-size="32px,32px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">32 px</span></div>
+    <div style="display:flex; flex-direction:column; gap:12px"><dc-import name="OrderlyLogo" layout="mark" size="16" hint-size="16px,16px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">16 px</span></div>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:16px">
+    <div style="display:flex; align-items:center; gap:10px; padding:10px 16px; border-radius:10px 10px 0 0; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.12); min-width:280px"><dc-import name="OrderlyLogo" layout="mark" size="16" hint-size="16px,16px"></dc-import><span style="font-size:13px; color:#161718">Orderly · Orders</span></div>
+    <div style="display:flex; align-items:center; gap:10px; padding:10px 16px; border-radius:10px 10px 0 0; background:#161718; outline:1px solid rgba(5,19,28,0.12); min-width:280px"><dc-import name="OrderlyLogo" layout="mark" size="16" hint-size="16px,16px"></dc-import><span style="font-size:13px; color:#FAFAFA">Orderly · Orders</span></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section style="display:flex; flex-direction:column; gap:32px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">05 / Social avatar</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">WhatsApp and Instagram</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">Export at 640 × 640. The round crop keeps the middle scallops, the check and the floor, so the shopfront still reads.</p>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:48px; padding:48px; border-radius:20px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+    <div style="display:flex; flex-direction:column; align-items:center; gap:14px"><dc-import name="OrderlyLogo" layout="mark" shape="circle" variant="color-light" size="240" hint-size="240px,240px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">Primary · Cyan</span></div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:14px"><dc-import name="OrderlyLogo" layout="mark" shape="circle" variant="navy" size="240" hint-size="240px,240px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">Alternate · Navy</span></div>
+    <div style="flex:1; min-width:280px; display:flex; flex-direction:column; border-radius:16px; overflow:hidden; outline:1px solid rgba(5,19,28,0.1)">
+      <div style="display:flex; align-items:center; gap:14px; padding:14px 16px; background:#FAFAFA; border-top:1px solid rgba(5,19,28,0.08)"><dc-import name="OrderlyLogo" layout="mark" shape="circle" variant="color-light" size="48" hint-size="48px,48px"></dc-import><div style="display:flex; flex-direction:column; gap:3px; min-width:0"><span style="font-size:16px; font-weight:600">Orderly</span><span style="font-size:14px; color:#161718">Payment verified. Order #1042 is Paid.</span></div></div>
+      <div style="display:flex; align-items:center; gap:14px; padding:14px 16px; background:#FFFFFF; border-top:1px solid rgba(5,19,28,0.08)"><dc-import name="OrderlyLogo" layout="mark" shape="circle" variant="navy" size="48" hint-size="48px,48px"></dc-import><div style="display:flex; flex-direction:column; gap:3px; min-width:0"><span style="font-size:16px; font-weight:600">orderly</span><span style="font-size:14px; color:#161718">Your store link is ready to share.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section style="display:flex; flex-direction:column; gap:32px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">06 / Cover banner</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Social page cover</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">1500 × 500. Logo and line sit in the left half; the pattern stays to the right, clear of the avatar overlap at bottom left on most platforms.</p>
+  </div>
+  <div style="position:relative; aspect-ratio:3 / 1; border-radius:20px; overflow:hidden; background:#05131C">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" style="position:absolute; inset:0; width:100%; height:100%">
+      <path d="M480 400 C640 200 900 80 1200 60 L1200 140 C960 150 720 260 600 400 Z" fill="#161718"></path>
+      <path d="M600 400 C760 230 980 150 1200 140 L1200 240 C1020 240 840 300 740 400 Z" fill="#003657"></path>
+      <path d="M740 400 C860 300 1040 250 1200 240 L1200 330 C1080 330 960 360 880 400 Z" fill="#8DDCFF"></path>
+      <path d="M880 400 C980 350 1100 330 1200 330 L1200 400 Z" fill="#00C7FF"></path>
+      <path d="M900 0 C980 60 1100 90 1200 90 L1200 0 Z" fill="#003657"></path>
+    </svg>
+    <div style="position:absolute; left:6%; top:0; bottom:0; display:flex; flex-direction:column; justify-content:center; gap:4%; width:50%">
+      <dc-import name="OrderlyLogo" variant="color-dark" size="52" word-case="{{ wordCase }}" hint-size="210px,52px"></dc-import>
+      <p style="margin:12px 0 0; font-size:clamp(18px,3vw,40px); line-height:1.1; font-weight:600; letter-spacing:-0.025em; color:#FAFAFA">Turn chats into paid orders.</p>
+      <p style="margin:0; font-size:clamp(13px,1.4vw,18px); line-height:1.45; color:#8DDCFF">Orders, payments, stock and your store in one app.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section style="display:flex; flex-direction:column; gap:32px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">07 / Pattern and illustration</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">The swoosh</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">Four curved bands fanning out from one corner, each a flat fill in brand colour. Anchor it to a corner or edge, let it bleed off the frame, and keep text on the plain side.</p>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px">
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <div style="position:relative; aspect-ratio:3 / 2; border-radius:16px; overflow:hidden; background:#05131C">
+        <svg viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" style="position:absolute; inset:0; width:100%; height:100%">
+          <path d="M480 400 C640 200 900 80 1200 60 L1200 140 C960 150 720 260 600 400 Z" fill="#161718"></path>
+          <path d="M600 400 C760 230 980 150 1200 140 L1200 240 C1020 240 840 300 740 400 Z" fill="#003657"></path>
+          <path d="M740 400 C860 300 1040 250 1200 240 L1200 330 C1080 330 960 360 880 400 Z" fill="#8DDCFF"></path>
+          <path d="M880 400 C980 350 1100 330 1200 330 L1200 400 Z" fill="#00C7FF"></path>
+        </svg>
+      </div>
+      <span style="font-family:'Geist Mono',monospace; font-size:12px">Dark · Neutral Black, Deep Blue, Sky Blue, Cyan on Navy</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <div style="position:relative; aspect-ratio:3 / 2; border-radius:16px; overflow:hidden; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12)">
+        <svg viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" style="position:absolute; inset:0; width:100%; height:100%">
+          <path d="M480 400 C640 200 900 80 1200 60 L1200 140 C960 150 720 260 600 400 Z" fill="#D3F5FF"></path>
+          <path d="M600 400 C760 230 980 150 1200 140 L1200 240 C1020 240 840 300 740 400 Z" fill="#8DDCFF"></path>
+          <path d="M740 400 C860 300 1040 250 1200 240 L1200 330 C1080 330 960 360 880 400 Z" fill="#003657"></path>
+          <path d="M880 400 C980 350 1100 330 1200 330 L1200 400 Z" fill="#00C7FF"></path>
+        </svg>
+      </div>
+      <span style="font-family:'Geist Mono',monospace; font-size:12px">Light · Pale Cyan, Sky Blue, Deep Blue, Cyan on Off-white</span>
+    </div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; align-items:stretch">
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; padding:48px 32px; border-radius:16px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+      <div style="position:relative; width:160px; height:120px; border-radius:16px; overflow:hidden; background:#D3F5FF">
+        <svg viewBox="0 0 160 120" style="position:absolute; inset:0; width:100%; height:100%">
+          <path d="M40 120 C70 70 120 50 160 46 L160 72 C126 76 96 92 80 120 Z" fill="#8DDCFF"></path>
+          <path d="M80 120 C100 96 130 84 160 82 L160 120 Z" fill="#003657"></path>
+        </svg>
+        <div style="position:absolute; left:20px; top:20px"><dc-import name="OrderlyLogo" layout="mark" variant="color-light" size="44" hint-size="44px,44px"></dc-import></div>
+      </div>
+      <h3 style="margin:8px 0 0; font-size:22px; font-weight:600; letter-spacing:-0.015em">No orders yet</h3>
+      <p style="margin:0; max-width:300px; font-size:15px; line-height:1.55; color:#161718">Share your order link in a chat. New orders will appear here.</p>
+      <button style="margin-top:8px; font-family:inherit; font-size:15px; font-weight:600; padding:12px 20px; border-radius:10px; border:none; background:#00C7FF; color:#05131C; cursor:pointer">Copy order link</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px; padding:32px; border-radius:16px; background:#D3F5FF">
+      <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">Empty state style</span>
+      <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:12px; font-size:15px; line-height:1.55; color:#05131C">
+        <li>Build illustrations only from swoosh bands and the mark. No people, products, carts or bags.</li>
+        <li>Two or three colours per scene: Pale Cyan base, Sky Blue and Deep Blue bands, Cyan for one focus point.</li>
+        <li>Flat fills only. No outlines, gradients, shadows or texture.</li>
+        <li>Keep the illustration small, about 160 × 120 in-app, so the message leads.</li>
+        <li>Title says what is empty. One sentence says what to do next. One primary button.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section style="display:flex; flex-direction:column; gap:32px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">08 / Powered by Orderly</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Storefront footer badge</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">A 28px pill with its own background, so it stays readable on any store colour. Use the light badge by default; switch to dark on white or very light stores.</p>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:32px; padding:48px; border-radius:20px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1); align-items:center">
+    <div style="display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 22px 0 16px; border-radius:99px; background:#FAFAFA; outline:2px solid rgba(5,19,28,0.12)">
+      <dc-import name="OrderlyLogo" layout="mark" variant="color-light" size="28" hint-size="28px,28px"></dc-import>
+      <span style="font-size:22px; color:#05131C">Powered by <strong style="font-weight:600; letter-spacing:-0.02em">Orderly</strong></span>
+    </div>
+    <div style="display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 22px 0 16px; border-radius:99px; background:#05131C">
+      <dc-import name="OrderlyLogo" layout="mark" variant="color-dark" size="28" hint-size="28px,28px"></dc-import>
+      <span style="font-size:22px; color:#FAFAFA">Powered by <strong style="font-weight:600; letter-spacing:-0.02em">Orderly</strong></span>
+    </div>
+    <span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">Shown at 2×. Actual: 28px tall, 14px mark, 12px text.</span>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px">
+    <sc-for list="{{ stores }}" as="s" hint-placeholder-count="5">
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <div style="height:120px; border-radius:14px; background:{{ s.bg }}; outline:1px solid rgba(5,19,28,0.1); display:flex; align-items:flex-end; justify-content:center; padding-bottom:18px">
+          <div style="display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 11px 0 8px; border-radius:99px; background:{{ s.badgeBg }}; outline:1px solid {{ s.badgeLine }}">
+            <dc-import name="OrderlyLogo" layout="mark" variant="{{ s.variant }}" size="14" hint-size="14px,14px"></dc-import>
+            <span style="font-size:12px; color:{{ s.badgeInk }}; white-space:nowrap">Powered by <strong style="font-weight:600">Orderly</strong></span>
+          </div>
+        </div>
+        <span style="font-family:'Geist Mono',monospace; font-size:12px">{{ s.label }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- 09 -->
+<section style="display:flex; flex-direction:column; gap:48px">
+  <div style="display:flex; flex-direction:column; gap:10px">
+    <span style="font-family:'Geist Mono',monospace; font-size:13px; color:#003657">09 / Brand guide</span>
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Colour roles</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:-24px">
+    <sc-for list="{{ swatches }}" as="c" hint-placeholder-count="8">
+      <div style="display:flex; flex-direction:column; border-radius:16px; overflow:hidden; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+        <div style="height:140px; background:{{ c.hex }}; padding:16px; display:flex; align-items:flex-end; justify-content:space-between">
+          <span style="font-size:20px; font-weight:600; color:{{ c.ink }}">Aa</span>
+          <span style="font-family:'Geist Mono',monospace; font-size:12px; color:{{ c.ink }}">{{ c.ratio }}</span>
+        </div>
+        <div style="padding:16px 18px 20px; display:flex; flex-direction:column; gap:6px">
+          <div style="display:flex; justify-content:space-between; gap:8px"><span style="font-size:16px; font-weight:600">{{ c.name }}</span><span style="font-family:'Geist Mono',monospace; font-size:13px">{{ c.hex }}</span></div>
+          <span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">{{ c.role }}</span>
+          <p style="margin:0; font-size:14px; line-height:1.5; color:#161718">{{ c.use }}</p>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Typography</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">Geist for headings and body, Geist Mono for order numbers, amounts in tables, codes and labels. Headings use negative tracking; body stays at 0.</p>
+    <div style="display:flex; flex-direction:column; border-radius:20px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+      <sc-for list="{{ type }}" as="t" hint-placeholder-count="7">
+        <div style="display:grid; grid-template-columns:minmax(160px,220px) minmax(0,1fr); gap:24px; align-items:baseline; padding:24px 28px; border-top:1px solid rgba(5,19,28,0.08)">
+          <div style="display:flex; flex-direction:column; gap:4px"><span style="font-size:14px; font-weight:600">{{ t.name }}</span><span style="font-family:'Geist Mono',monospace; font-size:12px; color:#003657">{{ t.spec }}</span></div>
+          <span style="font-family:{{ t.family }}; font-size:{{ t.size }}px; line-height:{{ t.lh }}; font-weight:{{ t.weight }}; letter-spacing:{{ t.track }}; text-wrap:pretty">{{ t.sample }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Clear space and minimum size</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px">
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; padding:48px; border-radius:20px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+        <div style="position:relative; padding:32px; background:#D3F5FF; outline:1px dashed #003657">
+          <div style="outline:1px solid rgba(0,54,87,0.4)"><dc-import name="OrderlyLogo" variant="color-light" size="64" word-case="{{ wordCase }}" hint-size="250px,64px"></dc-import></div>
+          <span style="position:absolute; top:8px; left:50%; transform:translateX(-50%); font-family:'Geist Mono',monospace; font-size:11px; color:#003657">x</span>
+          <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); font-family:'Geist Mono',monospace; font-size:11px; color:#003657">x</span>
+          <span style="position:absolute; right:12px; top:50%; transform:translateY(-50%); font-family:'Geist Mono',monospace; font-size:11px; color:#003657">x</span>
+          <span style="position:absolute; bottom:8px; left:50%; transform:translateX(-50%); font-family:'Geist Mono',monospace; font-size:11px; color:#003657">x</span>
+        </div>
+        <p style="margin:0; font-size:15px; line-height:1.55; color:#161718; text-align:center">x = half the mark height. Keep this space free of text, edges and other logos on all sides.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:28px; padding:48px; border-radius:20px; background:#FFFFFF; outline:1px solid rgba(5,19,28,0.1)">
+        <div style="display:flex; align-items:center; gap:24px"><dc-import name="OrderlyLogo" variant="color-light" size="24" word-case="{{ wordCase }}" hint-size="96px,24px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">Horizontal · 24px mark height / 25 mm wide in print</span></div>
+        <div style="display:flex; align-items:center; gap:24px"><dc-import name="OrderlyLogo" layout="s" variant="color-light" size="40" word-case="{{ wordCase }}" hint-size="70px,68px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">Stacked · 40px mark height / 15 mm in print</span></div>
+        <div style="display:flex; align-items:center; gap:24px"><dc-import name="OrderlyLogo" layout="mark" variant="color-light" size="16" hint-size="16px,16px"></dc-import><span style="font-family:'Geist Mono',monospace; font-size:12px">Mark alone · 16px</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Do and don't</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px">
+      <div style="display:flex; flex-direction:column; gap:10px"><div style="height:160px; border-radius:14px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="color-light" size="40" word-case="{{ wordCase }}" hint-size="160px,40px"></dc-import></div><span style="font-size:14px"><strong style="color:#003657">Do</strong> · Full colour on Off-white</span></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><div style="height:160px; border-radius:14px; background:#003657; display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="white" size="40" word-case="{{ wordCase }}" hint-size="160px,40px"></dc-import></div><span style="font-size:14px"><strong style="color:#003657">Do</strong> · All-white on Deep Blue</span></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><div style="height:160px; border-radius:14px; background:#00C7FF; display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="dark" size="40" word-case="{{ wordCase }}" hint-size="160px,40px"></dc-import></div><span style="font-size:14px"><strong style="color:#003657">Do</strong> · All-dark on Cyan</span></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><div style="height:160px; border-radius:14px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><span style="font-size:16px; font-weight:600; padding:14px 22px; border-radius:10px; background:#00C7FF; color:#05131C">Pay ₦24,500</span></div><span style="font-size:14px"><strong style="color:#003657">Do</strong> · Navy text on Cyan buttons</span></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><div style="height:160px; border-radius:14px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><div style="transform:scaleX(1.5)"><dc-import name="OrderlyLogo" variant="color-light" size="32" word-case="{{ wordCase }}" hint-size="130px,32px"></dc-import></div></div><span style="font-size:14px"><strong style="color:#161718">Don't</strong> · Stretch or squash</span></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><div style="height:160px; border-radius:14px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><div style="transform:rotate(-14deg)"><dc-import name="OrderlyLogo" variant="color-light" size="40" word-case="{{ wordCase }}" hint-size="160px,40px"></dc-import></div></div><span style="font-size:14px"><strong style="color:#161718">Don't</strong> · Rotate or tilt</span></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><div style="height:160px; border-radius:14px; background:#8DDCFF; display:grid; place-items:center"><dc-import name="OrderlyLogo" variant="cyan-light" size="40" word-case="{{ wordCase }}" hint-size="160px,40px"></dc-import></div><span style="font-size:14px"><strong style="color:#161718">Don't</strong> · Cyan logo on light blues</span></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><div style="height:160px; border-radius:14px; background:#FAFAFA; outline:1px solid rgba(5,19,28,0.12); display:grid; place-items:center"><span style="font-size:16px; font-weight:600; padding:14px 22px; border-radius:10px; background:#00C7FF; color:#FFFFFF">Pay ₦24,500</span></div><span style="font-size:14px"><strong style="color:#161718">Don't</strong> · White text on Cyan (1.9:1)</span></div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <h2 style="margin:0; font-size:40px; line-height:1.1; font-weight:600; letter-spacing:-0.025em">Text and buttons on each colour</h2>
+    <p style="margin:0; max-width:680px; font-size:17px; line-height:1.55; color:#161718">Every pairing below passes WCAG AA (4.5:1) for body text. Ratios are text against background.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px">
+      <sc-for list="{{ pairings }}" as="p" hint-placeholder-count="8">
+        <div style="display:flex; flex-direction:column; gap:14px; padding:24px; border-radius:16px; background:{{ p.bg }}; outline:1px solid rgba(5,19,28,0.1)">
+          <span style="font-family:'Geist Mono',monospace; font-size:12px; color:{{ p.ink }}">{{ p.name }}</span>
+          <span style="font-size:22px; font-weight:600; letter-spacing:-0.015em; color:{{ p.ink }}">Order #1042 is Paid</span>
+          <span style="font-size:15px; line-height:1.5; color:{{ p.ink }}">Payment verified. Ready to send to the customer.</span>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px">
+            <span style="font-size:14px; font-weight:600; padding:10px 16px; border-radius:10px; background:{{ p.btnBg }}; color:{{ p.btnInk }}">Send receipt</span>
+            <span style="font-size:14px; font-weight:600; padding:10px 16px; border-radius:10px; outline:1.5px solid {{ p.ink }}; outline-offset:-1.5px; color:{{ p.ink }}">View order</span>
+          </div>
+          <span style="font-family:'Geist Mono',monospace; font-size:12px; line-height:1.5; color:{{ p.ink }}">{{ p.ratios }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;wordCase&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lower&quot;,&quot;cap&quot;],&quot;default&quot;:&quot;lower&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Logo&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const wordCase = this.props.wordCase ?? 'lower';
+    const light = { badgeBg: '#FAFAFA', badgeInk: '#05131C', badgeLine: 'rgba(5,19,28,0.12)', variant: 'color-light' };
+    const dark = { badgeBg: '#05131C', badgeInk: '#FAFAFA', badgeLine: 'rgba(250,250,250,0.16)', variant: 'color-dark' };
+    return {
+      wordCase,
+      stores: [
+        { bg: '#FFFFFF', label: 'White store · dark badge', ...dark },
+        { bg: '#F1E7D8', label: 'Cream store · dark badge', ...dark },
+        { bg: '#B4532A', label: 'Terracotta store · light badge', ...light },
+        { bg: '#1E4D3A', label: 'Green store · light badge', ...light },
+        { bg: '#111111', label: 'Black store · light badge', ...light }
+      ],
+      swatches: [
+        { hex: '#00C7FF', name: 'Bright Cyan', role: 'Primary', ink: '#05131C', ratio: 'Navy 9.5:1', use: 'Primary buttons, the logo tile, active states, links on dark. Text on it is always Navy Black.' },
+        { hex: '#05131C', name: 'Navy Black', role: 'Primary dark', ink: '#FAFAFA', ratio: 'White 18.0:1', use: 'Body text on light, dark surfaces, headers, app icon background.' },
+        { hex: '#003657', name: 'Deep Blue', role: 'Secondary', ink: '#FAFAFA', ratio: 'White 12.1:1', use: 'Floor band in the mark, headings, secondary surfaces, selected navigation.' },
+        { hex: '#FAFAFA', name: 'Off-white', role: 'Base', ink: '#05131C', ratio: 'Navy 18.0:1', use: 'Main light background. Text and logo colour on dark surfaces.' },
+        { hex: '#D3F5FF', name: 'Pale Cyan', role: 'Tint', ink: '#05131C', ratio: 'Navy 16.4:1', use: 'Info banners, selected rows, illustration base, quiet panels.' },
+        { hex: '#8DDCFF', name: 'Sky Blue', role: 'Support', ink: '#05131C', ratio: 'Navy 12.4:1', use: 'Pattern bands, charts, secondary text on Navy.' },
+        { hex: '#64DCEC', name: 'Soft Aqua', role: 'Status', ink: '#05131C', ratio: 'Navy 11.6:1', use: 'Paid and verified status chips, positive chart values.' },
+        { hex: '#161718', name: 'Neutral Black', role: 'Neutral', ink: '#FAFAFA', ratio: 'White 17.1:1', use: 'Pattern depth, dark UI chrome, neutral body copy on light.' }
+      ],
+      type: [
+        { name: 'Display', spec: '56 / 60 · 600 · −3%', family: "'Geist',sans-serif", size: 56, lh: 1.07, weight: 600, track: '-0.03em', sample: 'Turn chats into paid orders' },
+        { name: 'Heading 1', spec: '40 / 44 · 600 · −2.5%', family: "'Geist',sans-serif", size: 40, lh: 1.1, weight: 600, track: '-0.025em', sample: 'Your store, in order' },
+        { name: 'Heading 2', spec: '28 / 34 · 600 · −2%', family: "'Geist',sans-serif", size: 28, lh: 1.2, weight: 600, track: '-0.02em', sample: 'Today’s sales' },
+        { name: 'Heading 3', spec: '20 / 28 · 600 · −1%', family: "'Geist',sans-serif", size: 20, lh: 1.4, weight: 600, track: '-0.01em', sample: 'Low stock items' },
+        { name: 'Body', spec: '16 / 24 · 400 · 0', family: "'Geist',sans-serif", size: 16, lh: 1.5, weight: 400, track: '0', sample: 'An order shows as Paid only after the payment is verified by the bank. You will get a message the moment it clears.' },
+        { name: 'Small', spec: '14 / 20 · 400 · 0', family: "'Geist',sans-serif", size: 14, lh: 1.45, weight: 400, track: '0', sample: 'Last updated 2 minutes ago' },
+        { name: 'Mono label', spec: 'Geist Mono 13 / 18 · 500', family: "'Geist Mono',monospace", size: 13, lh: 1.4, weight: 500, track: '0', sample: 'ORDER #1042 · ₦24,500.00' }
+      ],
+      pairings: [
+        { name: 'Off-white #FAFAFA', bg: '#FAFAFA', ink: '#05131C', btnBg: '#00C7FF', btnInk: '#05131C', ratios: 'Text 18.0:1 · Button text 9.5:1' },
+        { name: 'Navy Black #05131C', bg: '#05131C', ink: '#FAFAFA', btnBg: '#00C7FF', btnInk: '#05131C', ratios: 'Text 18.0:1 · Button text 9.5:1 · Cyan on Navy 9.5:1' },
+        { name: 'Deep Blue #003657', bg: '#003657', ink: '#FAFAFA', btnBg: '#00C7FF', btnInk: '#05131C', ratios: 'Text 12.1:1 · Button text 9.5:1 · Cyan on Deep Blue 6.4:1' },
+        { name: 'Bright Cyan #00C7FF', bg: '#00C7FF', ink: '#05131C', btnBg: '#05131C', btnInk: '#FAFAFA', ratios: 'Text 9.5:1 · Button text 18.0:1 · Never white text (1.9:1)' },
+        { name: 'Pale Cyan #D3F5FF', bg: '#D3F5FF', ink: '#05131C', btnBg: '#003657', btnInk: '#FAFAFA', ratios: 'Text 16.4:1 · Button text 12.1:1' },
+        { name: 'Sky Blue #8DDCFF', bg: '#8DDCFF', ink: '#05131C', btnBg: '#05131C', btnInk: '#FAFAFA', ratios: 'Text 12.4:1 · Button text 18.0:1' },
+        { name: 'Soft Aqua #64DCEC', bg: '#64DCEC', ink: '#05131C', btnBg: '#05131C', btnInk: '#FAFAFA', ratios: 'Text 11.6:1 · Button text 18.0:1' },
+        { name: 'Neutral Black #161718', bg: '#161718', ink: '#FAFAFA', btnBg: '#00C7FF', btnInk: '#05131C', ratios: 'Text 17.1:1 · Button text 9.5:1 · Cyan on Neutral 9.0:1' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -7,8 +7,9 @@ import {
 } from "@/lib/supabase/env";
 
 // Refreshes the seller's Supabase session on every request to the signed-in
-// areas, because Server Components cannot write cookies.
-// Phase 2 adds the redirect to /login for signed-out visitors.
+// areas, because Server Components cannot write cookies. Also sends
+// signed-out visitors from /app to /login, and signed-in sellers from /login
+// to /app. This is only the early redirect: src/lib/auth.ts is the real gate.
 export async function proxy(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
@@ -39,10 +40,39 @@ export async function proxy(request: NextRequest) {
 
   // Do not run code between createServerClient and getClaims().
   // getClaims() verifies the token signature; never trust getSession() here.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = Boolean(data?.claims?.sub);
+  const { pathname, search } = request.nextUrl;
+
+  if (!signedIn && pathname.startsWith("/app")) {
+    return redirectKeepingCookies(request, supabaseResponse, "/login", {
+      next: pathname + search,
+    });
+  }
+  if (signedIn && pathname === "/login") {
+    return redirectKeepingCookies(request, supabaseResponse, "/app");
+  }
 
   // Return supabaseResponse as is, so refreshed cookies reach the browser.
   return supabaseResponse;
+}
+
+function redirectKeepingCookies(
+  request: NextRequest,
+  from: NextResponse,
+  pathname: string,
+  params: Record<string, string> = {},
+) {
+  const url = request.nextUrl.clone();
+  url.pathname = pathname;
+  url.search = new URLSearchParams(params).toString();
+  const res = NextResponse.redirect(url);
+  from.cookies.getAll().forEach((c) => res.cookies.set(c));
+  from.headers.forEach((value, key) => {
+    if (key.startsWith("cache-control") || key === "expires" || key === "pragma")
+      res.headers.set(key, value);
+  });
+  return res;
 }
 
 export const config = {

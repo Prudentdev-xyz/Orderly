@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Design handoff from Claude Design: reference files, not app code.
+    "Docs/**",
   ]),
 ]);
 

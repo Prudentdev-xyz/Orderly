@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"></helmet>
+<div style="display:inline-flex; flex-direction:{{ dir }}; align-items:center; gap:{{ gap }}px; line-height:1">
+  <svg width="{{ size }}" height="{{ size }}" viewBox="0 0 64 64" style="display:block; flex:none">
+    <defs><clipPath id="{{ cid }}"><rect width="64" height="64" rx="{{ rx }}"></rect></clipPath></defs>
+    <g clip-path="{{ clipUrl }}">
+      <rect width="64" height="64" fill="{{ tile }}"></rect>
+      <path d="M0 0 H64 V10 A8 8 0 0 1 48 10 A8 8 0 0 1 32 10 A8 8 0 0 1 16 10 A8 8 0 0 1 0 10 Z" fill="{{ ink }}"></path>
+      <path d="M0 50 C18 45 38 54 64 38 V64 H0 Z" fill="{{ ink }}"></path>
+      <path d="M0 50 C18 45 38 54 64 38 V45 C40 59 20 51 0 57 Z" fill="{{ band }}"></path>
+      <path d="M19 32 L27 40 L45 23" fill="none" stroke="{{ ink }}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+    </g>
+  </svg>
+  <sc-if value="{{ showWord }}" hint-placeholder-val="{{ true }}">
+    <span style="font-family:'Geist', sans-serif; font-weight:600; font-size:{{ fs }}px; letter-spacing:-0.035em; color:{{ word }}; line-height:1; white-space:nowrap; padding-bottom:{{ pb }}px">{{ text }}</span>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:320,&quot;height&quot;:120},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;color-light&quot;,&quot;color-dark&quot;,&quot;dark&quot;,&quot;white&quot;,&quot;cyan&quot;,&quot;cyan-light&quot;],&quot;default&quot;:&quot;color-light&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;h&quot;,&quot;s&quot;,&quot;mark&quot;],&quot;default&quot;:&quot;h&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;shape&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;tile&quot;,&quot;circle&quot;],&quot;default&quot;:&quot;tile&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;size&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:48,&quot;tsType&quot;:&quot;number&quot;},&quot;wordCase&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lower&quot;,&quot;cap&quot;],&quot;default&quot;:&quot;lower&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  uid = 'om' + Math.random().toString(36).slice(2, 9);
+  renderVals() {
+    const p = this.props;
+    // [tile, ink, band, word]
+    const map = {
+      'color-light': ['#00C7FF', '#05131C', '#003657', '#05131C'],
+      'color-dark': ['#00C7FF', '#05131C', '#003657', '#FAFAFA'],
+      'dark': ['#05131C', '#FAFAFA', '#FAFAFA', '#05131C'],
+      'white': ['#FAFAFA', '#05131C', '#05131C', '#FAFAFA'],
+      'cyan': ['#00C7FF', '#05131C', '#05131C', '#00C7FF'],
+      'navy': ['#05131C', '#00C7FF', '#8DDCFF', '#05131C'],
+      'cyan-light': ['#00C7FF', '#FAFAFA', '#FAFAFA', '#00C7FF']
+    };
+    const c = map[p.variant] || map['color-light'];
+    const size = +(p.size ?? 48);
+    const stacked = p.layout === 's';
+    return {
+      cid: this.uid, clipUrl: 'url(#' + this.uid + ')',
+      rx: p.shape === 'circle' ? 32 : 14.4,
+      tile: c[0], ink: c[1], band: c[2], word: c[3], size,
+      dir: stacked ? 'column' : 'row',
+      gap: Math.round(size * (stacked ? 0.18 : 0.24)),
+      fs: Math.round(size * (stacked ? 0.5 : 0.78)),
+      pb: stacked ? 0 : Math.round(size * 0.06),
+      showWord: p.layout !== 'mark',
+      text: p.wordCase === 'cap' ? 'Orderly' : 'orderly'
+    };
+  }
+}
+</script>
+</body>
+</html>
