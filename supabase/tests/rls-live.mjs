@@ -21,7 +21,8 @@ const anon = createClient(url, publishable, noSession);
 let pass = 0;
 let fail = 0;
 function check(label, ok, detail = "") {
-  ok ? pass++ : fail++;
+  if (ok) pass++;
+  else fail++;
   console.log(`${ok ? "PASS" : "FAIL"}  ${label}${detail ? `  (${detail})` : ""}`);
 }
 
@@ -71,9 +72,14 @@ try {
   check("two sellers created and signed in through real Supabase Auth", true);
 
   const count = async (c, table) => (await c.from(table).select("id", { count: "exact", head: true })).count;
+  // Other published stores in the database are public by design, so the
+  // store and product checks only look at this run's two test stores.
+  const mine = [tola.store.id, bisi.store.id];
+  const countIn = async (c, table, col) =>
+    (await c.from(table).select("id", { count: "exact", head: true }).in(col, mine)).count;
 
-  check("Bisi sees only her own store", (await count(bisi.client, "stores")) === 1);
-  check("Bisi sees only her own product", (await count(bisi.client, "products")) === 1);
+  check("Bisi sees only her own store", (await countIn(bisi.client, "stores", "id")) === 1);
+  check("Bisi sees only her own product", (await countIn(bisi.client, "products", "store_id")) === 1);
   check("Bisi sees only her own customer", (await count(bisi.client, "customers")) === 1);
   check("Bisi sees only her own seller row", (await count(bisi.client, "sellers")) === 1);
 
@@ -91,7 +97,7 @@ try {
   });
   check("Tola cannot create an order from the browser", Boolean(order.error), order.error?.code);
 
-  check("public sees no stores while both are unpublished", (await count(anon, "stores")) === 0);
+  check("public sees no stores while both are unpublished", (await countIn(anon, "stores", "id")) === 0);
   await tola.client.from("stores").update({ published: true }).eq("id", tola.store.id);
   const pub = await anon.from("stores").select("slug").like("slug", `rls-%-${run}`);
   check(

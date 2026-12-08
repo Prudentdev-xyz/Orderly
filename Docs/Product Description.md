@@ -177,7 +177,7 @@ A seller picks one of ten ready-made themes (FR-20d). Each theme sets background
 | Royal Blue | General, tech, services | `#F8FAFF` | `#0F172A` | `#1D4ED8` (white) | `#93B4FF` |
 | Soft Pink | Beauty, bags, gifts, women's fashion | `#FFF5F7` | `#3A1F29` | `#C2255C` (white) | `#F4A6BD` |
 | Warm Red | Food, bold fashion, sales | `#FFFFFF` | `#1A1A1A` | `#C62828` (white) | `#FFB4A9` |
-| Sunset Orange | Food, snacks, drinks | `#FFF8F1` | `#2A1608` | `#D9480F` (white) | `#FFC078` |
+| Sunset Orange | Food, snacks, drinks | `#FFF8F1` | `#2A1608` | `#C2410C` (white; was `#D9480F`, 4.3:1, too low) | `#FFC078` |
 | Gold and Black | Luxury, jewellery, premium fabrics | `#0F0F0F` | `#F7F1E3` | `#C9A227` (`#111111`) | `#C9A227` |
 
 For the exhibition, build the first five (Black and White, Dark Mode, Cream and Brown, Deep Green, Soft Pink) if time is short. The custom brand colour comes in V1.5 (FR-29).
