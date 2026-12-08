@@ -30,6 +30,8 @@ function explain(message: string): string {
       return "Add at least one item.";
     case "bad_quantity":
       return "Quantities must be between 1 and 999.";
+    case "phone_required":
+      return "Enter the buyer's phone number.";
     case "store_not_found":
       return "This store isn't taking orders right now.";
     default:
@@ -41,7 +43,7 @@ export async function createOrder(input: {
   storeId: string;
   source: "link" | "store" | "pos";
   buyerName: string;
-  buyerPhone: string;
+  buyerPhone: string | null;
   deliveryFeeKobo: number;
   items: OrderItemInput[];
 }): Promise<CreateOrderResult> {
@@ -83,7 +85,8 @@ export type OrderView = {
   state: OrderState;
   source: "link" | "store" | "pos";
   buyerName: string;
-  buyerPhone: string;
+  buyerPhone: string | null;
+  paidWith: "paystack" | "cash" | null;
   subtotalKobo: number;
   deliveryFeeKobo: number;
   totalKobo: number;
@@ -106,7 +109,7 @@ export type OrderView = {
 };
 
 const ORDER_COLUMNS =
-  "id, number, token, state, source, buyer_name, buyer_phone, subtotal_kobo, delivery_fee_kobo, total_kobo, created_at, expires_at, paid_at, shipped_at, completed_at, cancelled_at, seller_id, order_items(product_name, variant_label, unit_price_kobo, quantity, created_at), stores(name, slug, theme, logo_path, phone, address)";
+  "id, number, token, state, source, buyer_name, buyer_phone, paid_with, subtotal_kobo, delivery_fee_kobo, total_kobo, created_at, expires_at, paid_at, shipped_at, completed_at, cancelled_at, seller_id, order_items(product_name, variant_label, unit_price_kobo, quantity, created_at), stores(name, slug, theme, logo_path, phone, address)";
 
 type OrderRow = {
   id: string;
@@ -115,7 +118,8 @@ type OrderRow = {
   state: OrderState;
   source: "link" | "store" | "pos";
   buyer_name: string;
-  buyer_phone: string;
+  buyer_phone: string | null;
+  paid_with: "paystack" | "cash" | null;
   subtotal_kobo: number;
   delivery_fee_kobo: number;
   total_kobo: number;
@@ -139,6 +143,7 @@ function toView(o: OrderRow, whatsapp: string | null): OrderView {
     source: o.source,
     buyerName: o.buyer_name,
     buyerPhone: o.buyer_phone,
+    paidWith: o.paid_with,
     subtotalKobo: o.subtotal_kobo,
     deliveryFeeKobo: o.delivery_fee_kobo,
     totalKobo: o.total_kobo,
@@ -298,4 +303,10 @@ export async function confirmLatestPayment(orderId: string): Promise<boolean> {
     return result === "paid" || result === "already_paid";
   }
   return false;
+}
+
+// The seller took cash for her own in-person sale.
+export async function recordCash(orderId: string, sellerId: string): Promise<boolean> {
+  const { data } = await createAdminClient().rpc("record_cash_payment", { p_order: orderId, p_seller: sellerId });
+  return data === true;
 }

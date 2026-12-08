@@ -127,4 +127,16 @@ t "t" service_role "" "Tola cancels her unpaid order" "select cancel_order('$O3'
 t "|cancelled|1|" service_role "" "cancelled order's stock is back" "select '|'||state||'|'||(select stock from variants where id='$TV')||'|' from orders where id='$O3';"
 t "|1|" authenticated $B "Bisi sees none of Tola's orders" "select '|'||(select count(*) from orders)+1||'|';"
 t "permission denied" authenticated $A "seller edits her order total directly" "update orders set total_kobo=1;"
+echo "== in-person sales (Phase 5)"
+$P -q -c "update variants set stock=5 where id='$TV'"
+POS=$($P -tA -c "select order_id from create_order('$TS','pos','',null,0,'[{\"product_id\":\"$TP\",\"variant_id\":\"$TV\",\"quantity\":2}]')")
+t "|Walk-in customer|||3|" service_role "" "walk-in sale without phone: no customer, stock held" "select '|'||buyer_name||'|'||coalesce(buyer_phone,'')||'|'||coalesce(customer_id::text,'')||'|'||(select stock from variants where id='$TV')||'|' from orders where id='$POS';"
+t "phone_required" service_role "" "chat-link order without phone is refused" "select * from create_order('$TS','link','Ada',null,0,'$ITEMS');"
+t "permission denied" authenticated $A "seller calls record_cash_payment directly" "select record_cash_payment('$POS','$A');"
+t "f" service_role "" "Bisi records cash on Tola's sale" "select record_cash_payment('$POS','$B');"
+t "f" service_role "" "cash refused for a chat-link order" "select record_cash_payment('$O3','$A');"
+t "t" service_role "" "Tola records cash on her sale" "select record_cash_payment('$POS','$A');"
+t "|completed|cash|true|" service_role "" "cash sale: completed, paid with cash, payment row" "select '|'||state||'|'||paid_with||'|'||(select count(*)=1 from payments where order_id='$POS' and provider='cash' and state='success')||'|' from orders where id='$POS';"
+t "f" service_role "" "cash cannot be recorded twice" "select record_cash_payment('$POS','$A');"
+t "|paystack|" service_role "" "earlier Paystack orders say paid_with paystack" "select '|'||paid_with||'|' from orders where id='$O1';"
 echo; echo "RESULT: $pass passed, $fail failed"; [ "$fail" -eq 0 ]

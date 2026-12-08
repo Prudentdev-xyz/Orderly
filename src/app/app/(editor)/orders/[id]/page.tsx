@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import QRCode from "qrcode";
 import { AlertTriangle, ExternalLink } from "lucide-react";
+import { AutoRefresh } from "@/components/auto-refresh";
 import { requireSeller } from "@/lib/auth";
 import { expireOrders, getSellerOrder, orderLink } from "@/lib/orders";
 import { displayPhone, formatNaira } from "@/lib/format";
@@ -30,11 +32,16 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
     .eq("state", "flagged");
 
   const link = orderLink(order.token);
+  // In-person Paystack sale: the buyer scans this with their phone and pays.
+  const qr =
+    order.source === "pos" && order.state === "unpaid"
+      ? await QRCode.toString(link, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#05131c", light: "#ffffff" } })
+      : null;
   const timeline = [
     { label: "Order made", at: order.createdAt, note: SOURCE[order.source] },
-    order.paidAt && { label: "Paid", at: order.paidAt, note: "Confirmed by Paystack" },
+    order.paidAt && { label: "Paid", at: order.paidAt, note: order.paidWith === "cash" ? "Cash, recorded by you" : "Confirmed by Paystack" },
     order.shippedAt && { label: "Sent", at: order.shippedAt },
-    order.completedAt && { label: "Delivered", at: order.completedAt },
+    order.completedAt && order.paidWith !== "cash" && { label: "Delivered", at: order.completedAt },
     order.cancelledAt && { label: "Cancelled", at: order.cancelledAt, note: "Items went back on sale" },
     order.state === "expired" && order.expiresAt && { label: "Expired", at: order.expiresAt, note: "Not paid in 24 hours. Items went back on sale" },
     order.state === "unpaid" && order.expiresAt && { label: "Expires if unpaid", at: order.expiresAt, future: true },
@@ -45,6 +52,23 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
       <EditorHeader title={`Order #${order.number}`} back="/app/orders" action={<OrderBadge state={order.state} className="mr-2 md:mr-0" />} />
       <div className="flex flex-col gap-6 px-5 py-6 md:grid md:grid-cols-[minmax(0,1fr)_360px] md:items-start md:gap-8 md:px-0 md:pt-8">
         <div className="flex flex-col gap-6">
+          {order.state === "unpaid" && <AutoRefresh />}
+          {sp.sold === "1" && (
+            <p role="status" className="rounded-2xl bg-paid/12 px-4 py-3 font-semibold text-paid">
+              Sale recorded: {formatNaira(order.totalKobo)} in cash. Stock is updated.
+            </p>
+          )}
+          {qr && (
+            <section aria-labelledby="scan" className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-5 text-center">
+              <h2 id="scan" className="text-lg font-semibold">
+                Buyer scans to pay {formatNaira(order.totalKobo)}
+              </h2>
+              <div className="size-56 rounded-xl bg-white p-2 md:size-64 [&>svg]:size-full" role="img" aria-label="QR code for the payment page" dangerouslySetInnerHTML={{ __html: qr }} />
+              <p className="max-w-xs text-sm text-muted-foreground">
+                They open their phone camera, scan, and pay by card, transfer or USSD. This page turns Paid by itself when Paystack confirms it.
+              </p>
+            </section>
+          )}
           {sp.new === "1" && order.state === "unpaid" && (
             <p role="status" className="rounded-2xl bg-mist px-4 py-3 font-semibold text-deep-sea">
               Order made. Send the payment link to {order.buyerName}.
@@ -121,14 +145,19 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/ap
             <h2 id="buyer" className="mb-1 font-semibold">
               {order.buyerName}
             </h2>
-            <a href={`tel:${order.buyerPhone}`} className="text-[15px] text-link underline-offset-4 hover:underline">
-              {displayPhone(order.buyerPhone)}
-            </a>
+            {order.buyerPhone ? (
+              <a href={`tel:${order.buyerPhone}`} className="text-[15px] text-link underline-offset-4 hover:underline">
+                {displayPhone(order.buyerPhone)}
+              </a>
+            ) : (
+              <p className="text-[15px] text-muted-foreground">No phone number</p>
+            )}
           </section>
 
           <OrderActions
             id={order.id}
             state={order.state}
+            source={order.source}
             link={link}
             buyerName={order.buyerName}
             buyerPhone={order.buyerPhone}

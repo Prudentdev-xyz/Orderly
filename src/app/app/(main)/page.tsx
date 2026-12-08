@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight, Plus, ShoppingBag } from "lucide-react";
 import { cn } from "cn";
 import { requireSeller } from "@/lib/auth";
+import { salesSummary } from "@/lib/sales";
+import { formatNaira } from "@/lib/format";
+import { AutoRefresh } from "@/components/auto-refresh";
+import { OrderBadge, type OrderStateName } from "@/components/order-badge";
 import { CopyLink } from "@/components/copy-link";
 import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = { title: "Home" };
 
 export default async function HomePage() {
-  const { supabase, seller, store } = await requireSeller();
-  const [{ count: products }, h] = await Promise.all([
+  const { supabase, seller, store, userId } = await requireSeller();
+  const [{ count: products }, h, sales] = await Promise.all([
     supabase
       .from("products")
       .select("id", { count: "exact", head: true })
       .eq("store_id", store.id),
     headers(),
+    salesSummary(userId),
   ]);
   const host = h.get("host") ?? "orderly-ecru.vercel.app";
   const proto = host.startsWith("localhost") ? "http" : "https";
@@ -48,9 +53,56 @@ export default async function HomePage() {
   ];
   const left = steps.filter((s) => !s.done).length;
 
+  const when = (iso: string) =>
+    new Intl.DateTimeFormat("en-NG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Africa/Lagos" }).format(new Date(iso));
+
   return (
     <>
+      {sales.owed.count > 0 && <AutoRefresh every={10000} />}
       <PageHeader eyebrow={`Hi, ${firstName}`} title={store.name} />
+
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Tile href="/app/sales" label="Sales today" value={formatNaira(sales.today.kobo)} note={`${sales.today.count} paid`} tone="text-paid" />
+        <Tile href="/app/orders?show=unpaid" label="Waiting for payment" value={formatNaira(sales.owed.kobo)} note={`${sales.owed.count} unpaid`} tone={sales.owed.count ? "text-unpaid" : undefined} />
+        <Tile href="/app/orders?show=paid" label="To send" value={String(sales.toSend)} note={sales.toSend ? "Paid, not sent yet" : "All sent"} />
+        <Tile href="/app/sales" label="This week" value={formatNaira(sales.week.kobo)} note={`${sales.week.count} paid · since Monday`} />
+      </div>
+
+      <div className="mb-8 grid grid-cols-2 gap-3 md:max-w-md">
+        <Link href="/app/orders/new" className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-ink px-4 font-semibold text-white transition-opacity hover:opacity-90">
+          <Plus className="size-5" aria-hidden />
+          New order
+        </Link>
+        <Link href="/app/sell" className="flex h-14 items-center justify-center gap-2 rounded-2xl border border-border bg-card px-4 font-semibold transition-colors hover:border-ink/20">
+          <ShoppingBag className="size-5" aria-hidden />
+          Sell in person
+        </Link>
+      </div>
+
+      {sales.recent.length > 0 && (
+        <section aria-labelledby="recent" className="mb-8">
+          <div className="mb-3 flex items-baseline justify-between">
+            <h2 id="recent" className="text-xl leading-7 font-semibold tracking-[-0.01em]">Recent orders</h2>
+            <Link href="/app/orders" className="text-sm font-semibold text-link">See all</Link>
+          </div>
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+            {sales.recent.map((o) => (
+              <li key={o.id}>
+                <Link href={`/app/orders/${o.id}`} className="flex items-center gap-3 p-4 transition-colors hover:bg-muted/60 active:bg-muted">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-semibold">
+                      {o.buyerName} <span className="tabular font-normal text-muted-foreground">#{o.number}</span>
+                    </span>
+                    <span className="text-sm text-muted-foreground">{when(o.createdAt)}</span>
+                  </span>
+                  <span className="tabular font-mono font-semibold">{formatNaira(o.totalKobo)}</span>
+                  <OrderBadge state={o.state as OrderStateName} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-10">
       <section className="rounded-3xl bg-ink p-5 text-paper md:p-7">
@@ -71,6 +123,7 @@ export default async function HomePage() {
         <CopyLink url={storeUrl} title={store.name} />
       </section>
 
+      {left > 0 && (
       <section>
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="text-xl leading-7 font-semibold tracking-[-0.01em]">Get your store ready</h2>
@@ -105,7 +158,18 @@ export default async function HomePage() {
           ))}
         </ol>
       </section>
+      )}
       </div>
     </>
+  );
+}
+
+function Tile({ href, label, value, note, tone }: { href: string; label: string; value: string; note: string; tone?: string }) {
+  return (
+    <Link href={href} className="flex flex-col gap-1 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-ink/20 active:bg-muted">
+      <span className="text-sm font-semibold text-muted-foreground">{label}</span>
+      <span className={cn("tabular truncate font-mono text-xl font-semibold md:text-2xl", tone)}>{value}</span>
+      <span className="text-sm text-muted-foreground">{note}</span>
+    </Link>
   );
 }

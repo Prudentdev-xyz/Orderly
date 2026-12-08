@@ -3,17 +3,31 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, LogOut, Package, ReceiptText, Settings, Store } from "lucide-react";
+import { ChartColumn, Ellipsis, House, LogOut, Package, ReceiptText, Settings, ShoppingBag, Store, Users } from "lucide-react";
 import { cn } from "cn";
 import { OrderlyLogo, OrderlyMark } from "@/components/brand/orderly-logo";
 
+// Sidebar (tablet and laptop): everything.
 const ITEMS = [
   { href: "/app", label: "Home", icon: House },
   { href: "/app/orders", label: "Orders", icon: ReceiptText },
+  { href: "/app/sell", label: "Sell in person", icon: ShoppingBag },
   { href: "/app/products", label: "Products", icon: Package },
+  { href: "/app/customers", label: "Customers", icon: Users },
+  { href: "/app/sales", label: "Sales", icon: ChartColumn },
   { href: "/app/store", label: "Store", icon: Store },
   { href: "/app/settings", label: "Settings", icon: Settings },
 ] as const;
+
+// Bottom menu (phones): five buttons; the rest sit under More.
+const MORE = ["/app/more", "/app/customers", "/app/sales", "/app/store", "/app/settings"];
+const BOTTOM = [
+  { href: "/app", label: "Home", icon: House, also: [] as string[] },
+  { href: "/app/orders", label: "Orders", icon: ReceiptText, also: [] },
+  { href: "/app/sell", label: "Sell", icon: ShoppingBag, also: [] },
+  { href: "/app/products", label: "Products", icon: Package, also: [] },
+  { href: "/app/more", label: "More", icon: Ellipsis, also: MORE },
+];
 
 type IsActive = (href: string) => boolean;
 const none: IsActive = () => false;
@@ -45,8 +59,8 @@ function BottomNavView({ isActive }: { isActive: IsActive }) {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <ul className="mx-auto grid max-w-md grid-cols-5">
-        {ITEMS.map(({ href, label, icon: Icon }) => {
-          const active = isActive(href);
+        {BOTTOM.map(({ href, label, icon: Icon, also }) => {
+          const active = isActive(href) || also.some(isActive);
           return (
             <li key={href}>
               <Link

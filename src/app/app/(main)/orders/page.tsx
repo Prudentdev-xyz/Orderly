@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/page-header";
 import { EmptyState } from "@/components/brand/empty-state";
 import { buttonVariants } from "@/components/ui/button";
 import { OrderBadge, type OrderStateName } from "@/components/order-badge";
+import { AutoRefresh } from "@/components/auto-refresh";
 
 export const metadata: Metadata = { title: "Orders" };
 
@@ -72,6 +73,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/app/order
 
   return (
     <>
+      {unpaid.length > 0 && <AutoRefresh every={8000} />}
       <PageHeader eyebrow={`${all.length} ${all.length === 1 ? "order" : "orders"}`} title="Orders" action={all.length ? newButton : undefined} />
 
       {all.length === 0 ? (

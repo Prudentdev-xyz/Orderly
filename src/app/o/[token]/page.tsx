@@ -179,8 +179,13 @@ function Status({ order }: { order: OrderView }) {
     },
     completed: {
       icon: PackageCheck,
-      title: "Delivered",
-      body: order.completedAt ? `Delivered ${when(order.completedAt)}.` : "Your order was delivered.",
+      title: order.paidWith === "cash" ? "Paid in cash" : "Delivered",
+      body:
+        order.paidWith === "cash"
+          ? `Paid in person${order.paidAt ? ` on ${when(order.paidAt)}` : ""}. Thank you!`
+          : order.completedAt
+            ? `Delivered ${when(order.completedAt)}.`
+            : "Your order was delivered.",
       tone: "bg-[#DCFCE7] text-[#14532D]",
     },
     expired: {
