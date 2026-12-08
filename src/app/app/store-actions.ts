@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { storeTag } from "@/lib/storefront";
 import { requireSeller } from "@/lib/auth";
 import { normalizePhone } from "@/lib/format";
 import { isOwnMediaPath } from "@/lib/media";
@@ -55,6 +56,7 @@ export async function saveStore(_prev: StoreState, formData: FormData): Promise<
   if (old.length) await supabase.storage.from("media").remove(old);
 
   revalidatePath("/app", "layout");
+  updateTag(storeTag(store.slug));
   return { ok: true };
 }
 
@@ -74,5 +76,7 @@ export async function setPublished(published: boolean): Promise<PublishResult> {
   const { error } = await supabase.from("stores").update({ published }).eq("id", store.id);
   if (error) return { ok: false, message: "We couldn't change that. Try again." };
   revalidatePath("/app", "layout");
+  updateTag(storeTag(store.slug));
+  updateTag("stores:live");
   return { ok: true, published };
 }

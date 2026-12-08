@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 // The ten store colour themes (Product Specification section 6.1, FR-20d).
 // Shared by the theme picker and, in Phase 3, the public store page. Each
 // theme sets background, text, button and accent together. "muted" is the
@@ -50,4 +52,19 @@ export function getTheme(slug: string | null | undefined): StoreTheme {
 
 export function isThemeSlug(slug: string): slug is ThemeSlug {
   return THEMES.some((t) => t.slug === slug);
+}
+
+// CSS variables for the public store page. Components use them as
+// bg-(--s-bg), text-(--s-muted) and so on.
+export function themeVars(t: StoreTheme): CSSProperties {
+  return {
+    "--s-bg": t.bg,
+    "--s-text": t.text,
+    "--s-muted": t.muted,
+    "--s-button": t.button,
+    "--s-button-text": t.buttonText,
+    "--s-accent": t.accent,
+    "--s-card": t.card,
+    colorScheme: t.dark ? "dark" : "light",
+  } as CSSProperties;
 }

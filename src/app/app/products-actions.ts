@@ -1,6 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { storeTag } from "@/lib/storefront";
 import { redirect } from "next/navigation";
 import { requireSeller } from "@/lib/auth";
 import { nairaToKobo } from "@/lib/format";
@@ -114,6 +115,7 @@ export async function saveProduct(
   if (removedPhotos.length) await supabase.storage.from("media").remove(removedPhotos);
 
   revalidatePath("/app", "layout");
+  updateTag(storeTag(store.slug));
   redirect("/app/products");
 }
 
@@ -122,7 +124,7 @@ export type DeleteResult = { ok: true } | { ok: false; message: string };
 // Delete only while a product has never been ordered. After that it can only
 // be hidden, so old orders still point at it (Build Guide step 6).
 export async function deleteProduct(id: string): Promise<DeleteResult> {
-  const { supabase } = await requireSeller();
+  const { supabase, store } = await requireSeller();
   if (!UUID.test(id)) return { ok: false, message: "That product no longer exists." };
   const { count } = await supabase
     .from("order_items")
@@ -134,6 +136,7 @@ export async function deleteProduct(id: string): Promise<DeleteResult> {
   if (!data) return { ok: false, message: "We couldn't delete it. Try again." };
   if ((data.photos as string[]).length) await supabase.storage.from("media").remove(data.photos as string[]);
   revalidatePath("/app", "layout");
+  updateTag(storeTag(store.slug));
   return { ok: true };
 }
 
@@ -169,39 +172,43 @@ export async function addCategory(name: string): Promise<CategoryResult> {
   });
   if (error) return categoryError(error.code);
   revalidatePath("/app", "layout");
+  updateTag(storeTag(store.slug));
   return { ok: true };
 }
 
 export async function renameCategory(id: string, name: string): Promise<CategoryResult> {
-  const { supabase } = await requireSeller();
+  const { supabase, store } = await requireSeller();
   const clean = name.trim();
   if (!UUID.test(id)) return { ok: false, message: "That category no longer exists." };
   if (clean.length < 1 || clean.length > 40) return { ok: false, message: "Category names are 1 to 40 characters." };
   const { error } = await supabase.from("categories").update({ name: clean }).eq("id", id);
   if (error) return categoryError(error.code);
   revalidatePath("/app", "layout");
+  updateTag(storeTag(store.slug));
   return { ok: true };
 }
 
 // Saves the whole order at once (the list the seller sees, top to bottom).
 export async function reorderCategories(ids: string[]): Promise<CategoryResult> {
-  const { supabase } = await requireSeller();
+  const { supabase, store } = await requireSeller();
   if (!ids.every((i) => UUID.test(i))) return { ok: false, message: "Refresh and try again." };
   for (const [position, id] of ids.entries()) {
     const { error } = await supabase.from("categories").update({ position }).eq("id", id);
     if (error) return categoryError(error.code);
   }
   revalidatePath("/app", "layout");
+  updateTag(storeTag(store.slug));
   return { ok: true };
 }
 
 // Products in a deleted category stay, just without a category.
 export async function deleteCategory(id: string): Promise<CategoryResult> {
-  const { supabase } = await requireSeller();
+  const { supabase, store } = await requireSeller();
   if (!UUID.test(id)) return { ok: false, message: "That category no longer exists." };
   const { error } = await supabase.from("categories").delete().eq("id", id);
   if (error) return categoryError(error.code);
   revalidatePath("/app", "layout");
+  updateTag(storeTag(store.slug));
   return { ok: true };
 }
 
