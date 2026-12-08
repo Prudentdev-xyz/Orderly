@@ -38,7 +38,7 @@ export async function requireSeller() {
     supabase
       .from("stores")
       .select(
-        "id, name, slug, logo_path, cover_path, theme, about, phone, address, published",
+        "id, name, slug, logo_path, cover_path, theme, about, phone, address, published, delivery_fee_kobo",
       )
       .eq("seller_id", userId)
       .maybeSingle(),

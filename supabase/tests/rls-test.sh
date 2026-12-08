@@ -87,4 +87,44 @@ t "products_price_kobo_check" authenticated $A "negative price" "update products
 t "invalid input value" authenticated $A "unknown theme" "update stores set theme='purple' where seller_id='$A';"
 t "updated" authenticated $A "theme cream-brown + updated_at moves" "update stores set theme='cream-brown' where seller_id='$A' and updated_at <= now(); select case when updated_at > created_at then 'updated' end from stores where seller_id='$A';"
 t "sellers_whatsapp_number_check" authenticated $A "bad WhatsApp number" "update sellers set whatsapp_number='call me';"
+echo "== orders and payment (Phase 4)"
+TV=$($P -tA -c "select id from variants where seller_id='$A'")
+TH=$($P -tA -c "select id from products where seller_id='$A' and hidden")
+BP=$($P -tA -c "select id from products where seller_id='$B' and not hidden")
+ITEMS="[{\"product_id\":\"$TP\",\"variant_id\":\"$TV\",\"quantity\":2}]"
+t "permission denied" anon "" "anon calls create_order" "select * from create_order('$TS','store','Femi','+2348099999999',0,'$ITEMS');"
+t "permission denied" authenticated $A "seller calls create_order directly" "select * from create_order('$TS','store','Femi','+2348099999999',0,'$ITEMS');"
+t "permission denied" authenticated $A "seller calls mark_order_paid" "select mark_order_paid('x',1,null,null);"
+t "choose_option" service_role "" "order without picking an option" "select * from create_order('$TS','store','Femi','+2348099999999',0,'[{\"product_id\":\"$TP\",\"quantity\":1}]');"
+t "product_unavailable" service_role "" "order a hidden product" "select * from create_order('$TS','store','Femi','+2348099999999',0,'[{\"product_id\":\"$TH\",\"quantity\":1}]');"
+t "product_unavailable" service_role "" "order Bisi's product from Tola's store" "select * from create_order('$TS','store','Femi','+2348099999999',0,'[{\"product_id\":\"$BP\",\"quantity\":1}]');"
+t "bad_quantity" service_role "" "quantity 0" "select * from create_order('$TS','store','Femi','+2348099999999',0,'[{\"product_id\":\"$TP\",\"variant_id\":\"$TV\",\"quantity\":0}]');"
+C0=$($P -tA -c "select count(*) from customers where seller_id='$A'")
+N1=$($P -tA -c "select order_number from create_order('$TS','store','Femi','+2348099999999',50000,'$ITEMS')")
+t "|3050000|0|$C0|" service_role "" "order 2 x Size 43 + N500 delivery: total from DB price, stock held, customer reused" "select '|'||total_kobo||'|'||(select stock from variants where id='$TV')||'|'||(select count(*) from customers where seller_id='$A')||'|' from orders where number=$N1;"
+O1=$($P -tA -c "select id from orders where number=$N1")
+$P -q -c "insert into payments(order_id,seller_id,reference,amount_kobo) values ('$O1','$A','p4-1',3050000),('$O1','$A','p4-2',3050000),('$O1','$A','p4-low',100)"
+t "amount_mismatch" service_role "" "notification with the wrong amount" "select mark_order_paid('p4-low',100,'p4n-low','{}');"
+t "unpaid" service_role "" "order still unpaid after wrong amount" "select state from orders where id='$O1';"
+t "unknown_reference" service_role "" "notification for a reference we never made" "select mark_order_paid('forged',3050000,'p4n-x','{}');"
+t "paid" service_role "" "genuine notification pays the order" "select mark_order_paid('p4-1',3050000,'p4n-1','{}');"
+t "already_paid" service_role "" "same notification again changes nothing" "select mark_order_paid('p4-1',3050000,'p4n-1','{}');"
+t "duplicate" service_role "" "repeated notification id on another reference" "select mark_order_paid('p4-2',3050000,'p4n-1','{}');"
+t "order_already_paid" service_role "" "second payment for a paid order is flagged" "select mark_order_paid('p4-2',3050000,'p4n-2','{}');"
+t "|paid|0|" service_role "" "order paid once, stock taken once" "select '|'||state||'|'||(select stock from variants where id='$TV')||'|' from orders where id='$O1';"
+$P -q -c "update variants set stock=3 where id='$TV'"
+O2=$($P -tA -c "select order_id from create_order('$TS','link','Ada','+2348011111111',0,'$ITEMS')")
+t "|1|" service_role "" "new order holds 2 of 3" "select '|'||stock||'|' from variants where id='$TV';"
+$P -q -c "update orders set expires_at=now()-interval '1 minute' where id='$O2'"
+t "1" service_role "" "24h passed: expire_orders expires one order" "select expire_orders();"
+t "|expired|3|" service_role "" "expired order's stock is back on the shelf" "select '|'||state||'|'||(select stock from variants where id='$TV')||'|' from orders where id='$O2';"
+$P -q -c "insert into payments(order_id,seller_id,reference,amount_kobo) values ('$O2','$A','p4-late',3000000)"
+t "paid" service_role "" "late payment on an expired order is still accepted" "select mark_order_paid('p4-late',3000000,'p4n-late','{}');"
+t "|paid|1|" service_role "" "late-paid order: paid, stock taken again" "select '|'||state||'|'||(select stock from variants where id='$TV')||'|' from orders where id='$O2';"
+O3=$($P -tA -c "select order_id from create_order('$TS','link','Ada','+2348011111111',0,'[{\"product_id\":\"$TP\",\"variant_id\":\"$TV\",\"quantity\":1}]')")
+t "f" service_role "" "Bisi cannot cancel Tola's order" "select cancel_order('$O3','$B');"
+t "t" service_role "" "Tola cancels her unpaid order" "select cancel_order('$O3','$A');"
+t "|cancelled|1|" service_role "" "cancelled order's stock is back" "select '|'||state||'|'||(select stock from variants where id='$TV')||'|' from orders where id='$O3';"
+t "|1|" authenticated $B "Bisi sees none of Tola's orders" "select '|'||(select count(*) from orders)+1||'|';"
+t "permission denied" authenticated $A "seller edits her order total directly" "update orders set total_kobo=1;"
 echo; echo "RESULT: $pass passed, $fail failed"; [ "$fail" -eq 0 ]

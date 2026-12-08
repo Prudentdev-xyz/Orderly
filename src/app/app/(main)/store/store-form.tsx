@@ -18,6 +18,7 @@ type StoreValue = {
   about: string;
   phone: string;
   address: string;
+  delivery: string;
   theme: string;
   logoPath: string | null;
   coverPath: string | null;
@@ -175,6 +176,14 @@ export function StoreForm({
             </Label>
             <Input id="address" name="address" maxLength={200} placeholder="Moremi Hall, UNILAG" defaultValue={store.address} />
             <FieldError>{state.fields?.address}</FieldError>
+          </Field>
+          <Field>
+            <Label htmlFor="delivery">
+              Delivery fee (₦) <span className="font-normal text-muted-foreground">(optional)</span>
+            </Label>
+            <Input id="delivery" name="delivery" inputMode="decimal" placeholder="2,500" defaultValue={store.delivery} aria-invalid={Boolean(state.fields?.delivery) || undefined} />
+            <Hint>Added to every order from your store page. Leave empty if you agree delivery with each buyer.</Hint>
+            <FieldError>{state.fields?.delivery}</FieldError>
           </Field>
           </div>
         </section>

@@ -34,6 +34,7 @@ export default async function StorePage() {
           about: store.about ?? "",
           phone: displayPhone(store.phone),
           address: store.address ?? "",
+          delivery: store.delivery_fee_kobo ? String(store.delivery_fee_kobo / 100) : "",
           theme: store.theme,
           logoPath: store.logo_path,
           coverPath: store.cover_path,

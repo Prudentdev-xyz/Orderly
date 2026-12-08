@@ -36,6 +36,8 @@ export type PublicStore = {
   logoUrl: string | null;
   coverUrl: string | null;
   whatsapp: string | null;
+  /** Flat delivery fee the seller set, added at checkout. */
+  deliveryFeeKobo: number;
   categories: { id: string; name: string }[];
   products: PublicProduct[];
 };
@@ -59,7 +61,7 @@ export async function getStore(slug: string): Promise<PublicStore | null> {
   const sb = publicClient();
   const { data: store } = await sb
     .from("stores")
-    .select("id, seller_id, name, slug, logo_path, cover_path, theme, about, phone, address")
+    .select("id, seller_id, name, slug, logo_path, cover_path, theme, about, phone, address, delivery_fee_kobo")
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
@@ -88,6 +90,7 @@ export async function getStore(slug: string): Promise<PublicStore | null> {
     logoUrl: mediaUrl(store.logo_path),
     coverUrl: mediaUrl(store.cover_path),
     whatsapp: seller?.whatsapp_number ?? store.phone ?? null,
+    deliveryFeeKobo: Number(store.delivery_fee_kobo ?? 0),
     categories: categories ?? [],
     products: (products ?? []).map((p) => {
       const variants = [...(p.variants ?? [])]

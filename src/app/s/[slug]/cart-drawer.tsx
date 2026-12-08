@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useActionState, useEffect, useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ImageIcon, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { ImageIcon, Loader2, Lock, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { formatNaira } from "@/lib/format";
-import { whatsappLink } from "@/lib/whatsapp";
 import { useStore } from "./store-context";
+import { checkout, type CheckoutState } from "./actions";
 
 const noop = () => () => {};
 const subscribeWide = (cb: () => void) => {
@@ -16,21 +17,18 @@ const subscribeWide = (cb: () => void) => {
 };
 
 // The buyer's cart. Phones: a sheet from the bottom. Tablet and up: a panel
-// from the right. Checkout with payment comes with orders (Phase 4); until
-// then the order goes to the seller on WhatsApp.
+// from the right. Checkout asks for a name and phone, makes the order on the
+// server, and opens its payment page.
 export function CartDrawer({
-  storeName,
-  storeUrl,
-  whatsapp,
+  deliveryFeeKobo,
   vars,
 }: {
-  storeName: string;
-  storeUrl: string;
-  whatsapp: string | null;
+  deliveryFeeKobo: number;
   /** Theme variables, since the panel renders outside the store wrapper. */
   vars: React.CSSProperties;
 }) {
   const { items, count, totalKobo, setQty, remove, cartOpen, setCartOpen } = useStore();
+  const [step, setStep] = useState<"cart" | "details">("cart");
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia("(min-width: 768px)").matches, () => false);
   const reduce = useReducedMotion();
@@ -48,18 +46,6 @@ export function CartDrawer({
   }, [cartOpen, setCartOpen]);
 
   if (!mounted) return null;
-
-  const message = [
-    `Hi ${storeName}, I'd like to order:`,
-    "",
-    ...items.map(
-      (i) => `${i.qty} × ${i.name}${i.variantLabel ? ` (${i.variantLabel})` : ""}: ${formatNaira(i.qty * i.priceKobo)}`,
-    ),
-    "",
-    `Total: ${formatNaira(totalKobo)}`,
-    `From your store: ${storeUrl}`,
-  ].join("\n");
-  const orderLink = whatsappLink(whatsapp, message);
 
   const from = reduce ? { opacity: 0 } : wide ? { x: "100%" } : { y: "100%" };
   const to = reduce ? { opacity: 1 } : wide ? { x: 0 } : { y: 0 };
@@ -152,22 +138,30 @@ export function CartDrawer({
                 </ul>
 
                 <div className="flex flex-col gap-3 border-t border-(--s-text)/10 px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-[15px] text-(--s-muted)">Total</span>
-                    <span className="tabular font-mono text-xl font-semibold">{formatNaira(totalKobo)}</span>
-                  </div>
-                  <p className="text-sm text-(--s-muted)">Delivery is agreed with the seller.</p>
-                  {orderLink ? (
-                    <a
-                      href={orderLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  <dl className="flex flex-col gap-1.5 text-[15px]">
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-(--s-muted)">Items</dt>
+                      <dd className="tabular font-mono">{formatNaira(totalKobo)}</dd>
+                    </div>
+                    <div className="flex items-baseline justify-between">
+                      <dt className="text-(--s-muted)">Delivery</dt>
+                      <dd className={deliveryFeeKobo ? "tabular font-mono" : ""}>{deliveryFeeKobo ? formatNaira(deliveryFeeKobo) : "Agreed with seller"}</dd>
+                    </div>
+                    <div className="flex items-baseline justify-between">
+                      <dt className="font-semibold">Total</dt>
+                      <dd className="tabular font-mono text-xl font-semibold">{formatNaira(totalKobo + deliveryFeeKobo)}</dd>
+                    </div>
+                  </dl>
+                  {step === "cart" ? (
+                    <button
+                      type="button"
+                      onClick={() => setStep("details")}
                       className="flex h-13 items-center justify-center gap-2 rounded-xl bg-(--s-button) px-5 text-base font-semibold text-(--s-button-text) transition-opacity hover:opacity-90"
                     >
-                      Send order on WhatsApp
-                    </a>
+                      Checkout
+                    </button>
                   ) : (
-                    <p className="text-sm text-(--s-muted)">Contact the store to place this order.</p>
+                    <CheckoutForm onBack={() => setStep("cart")} />
                   )}
                 </div>
               </>
@@ -215,5 +209,72 @@ export function Stepper({
         <Plus className="size-4" aria-hidden />
       </button>
     </div>
+  );
+}
+
+// Name and phone, then the server makes the order and the buyer goes to its
+// payment page. The cart is cleared only once the order exists.
+function CheckoutForm({ onBack }: { onBack: () => void }) {
+  const { slug, items, clear, setCartOpen } = useStore();
+  const router = useRouter();
+  const lines = items.map((i) => ({ productId: i.productId, variantId: i.variantId, quantity: i.qty }));
+  const [state, action, pending] = useActionState<CheckoutState, FormData>(
+    async (prev, fd) => {
+      const result = await checkout(slug, lines, prev, fd);
+      if (result.token) {
+        clear();
+        setCartOpen(false);
+        router.push(`/o/${result.token}`);
+      }
+      return result;
+    },
+    {},
+  );
+  const field =
+    "h-12 w-full rounded-xl border border-(--s-text)/15 bg-(--s-bg) px-4 text-base text-(--s-text) outline-none placeholder:text-(--s-muted) focus-visible:border-(--s-button) focus-visible:ring-2 focus-visible:ring-(--s-button)/30";
+  return (
+    <form action={action} className="flex flex-col gap-3" noValidate>
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-semibold">Your name</span>
+        <input name="name" autoComplete="name" required className={field} aria-invalid={Boolean(state.fields?.name) || undefined} />
+        {state.fields?.name && <span className="text-sm font-medium">{state.fields.name}</span>}
+      </label>
+      <label className="flex flex-col gap-1.5">
+        <span className="text-sm font-semibold">Phone (WhatsApp)</span>
+        <input
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder="0803 123 4567"
+          required
+          className={field}
+          aria-invalid={Boolean(state.fields?.phone) || undefined}
+        />
+        {state.fields?.phone && <span className="text-sm font-medium">{state.fields.phone}</span>}
+      </label>
+      {state.error && (
+        <p role="alert" className="text-sm font-medium">
+          {state.error}
+        </p>
+      )}
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={onBack}
+          className="h-13 rounded-xl border border-(--s-text)/15 px-4 text-base font-semibold transition-colors hover:bg-(--s-text)/6"
+        >
+          Back
+        </button>
+        <button
+          type="submit"
+          disabled={pending}
+          className="flex h-13 flex-1 items-center justify-center gap-2 rounded-xl bg-(--s-button) px-5 text-base font-semibold text-(--s-button-text) transition-opacity hover:opacity-90 disabled:opacity-60"
+        >
+          {pending ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Lock className="size-4" aria-hidden />}
+          Continue to payment
+        </button>
+      </div>
+    </form>
   );
 }

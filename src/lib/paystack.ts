@@ -71,3 +71,85 @@ export async function resolveAccountName(
         : "We couldn't find that account. Check the bank and the 10-digit number.",
   };
 }
+
+// ---- Payments (Phase 4) ---------------------------------------------------
+
+// Orderly's share of each paid order, in percent (Phase 4 decision). The
+// seller's subaccount receives the rest straight into her bank account.
+export const ORDERLY_FEE_PERCENT = 1.5;
+
+type PaystackBody<T> = { status?: boolean; message?: string; data?: T };
+
+async function call<T>(path: string, init?: RequestInit): Promise<PaystackBody<T> & { httpOk: boolean }> {
+  const res = await fetch(`${API}${path}`, {
+    ...init,
+    headers: { ...headers(), "Content-Type": "application/json", ...init?.headers },
+    cache: "no-store",
+  });
+  const body = ((await res.json().catch(() => ({}))) ?? {}) as PaystackBody<T>;
+  return { ...body, httpOk: res.ok };
+}
+
+// One subaccount per seller, so Paystack settles her share to her own bank
+// account and sends the Orderly fee to the main account.
+export async function createSubaccount(input: {
+  businessName: string;
+  bankCode: string;
+  accountNumber: string;
+}): Promise<{ ok: true; code: string } | { ok: false; message: string }> {
+  const r = await call<{ subaccount_code?: string }>("/subaccount", {
+    method: "POST",
+    body: JSON.stringify({
+      business_name: input.businessName.slice(0, 100),
+      settlement_bank: input.bankCode,
+      account_number: input.accountNumber,
+      percentage_charge: ORDERLY_FEE_PERCENT,
+    }),
+  });
+  if (r.httpOk && r.status && r.data?.subaccount_code) return { ok: true, code: r.data.subaccount_code };
+  return { ok: false, message: r.message ?? "Paystack didn't accept the payout account." };
+}
+
+// Start a payment. The buyer is sent to authorizationUrl, then back to
+// callbackUrl. The amount comes from the order on our server, never the browser.
+export async function initializeTransaction(input: {
+  email: string;
+  amountKobo: number;
+  reference: string;
+  callbackUrl: string;
+  subaccount: string | null;
+  metadata: Record<string, unknown>;
+}): Promise<{ ok: true; authorizationUrl: string } | { ok: false; message: string }> {
+  const r = await call<{ authorization_url?: string }>("/transaction/initialize", {
+    method: "POST",
+    body: JSON.stringify({
+      email: input.email,
+      amount: input.amountKobo,
+      currency: "NGN",
+      reference: input.reference,
+      callback_url: input.callbackUrl,
+      ...(input.subaccount ? { subaccount: input.subaccount, bearer: "subaccount" } : {}),
+      metadata: input.metadata,
+    }),
+  });
+  if (r.httpOk && r.status && r.data?.authorization_url) {
+    return { ok: true, authorizationUrl: r.data.authorization_url };
+  }
+  return { ok: false, message: r.message ?? "Paystack couldn't start the payment." };
+}
+
+export type VerifiedTransaction = {
+  id: number;
+  status: string;
+  reference: string;
+  amount: number;
+  currency: string;
+};
+
+// Ask Paystack directly whether a payment succeeded. A server-to-server
+// check, used when the buyer returns from paying in case the signed
+// notification hasn't arrived yet. Never trusts anything from the browser.
+export async function verifyTransaction(reference: string): Promise<VerifiedTransaction | null> {
+  const r = await call<VerifiedTransaction>(`/transaction/verify/${encodeURIComponent(reference)}`);
+  return r.httpOk && r.status && r.data ? r.data : null;
+}

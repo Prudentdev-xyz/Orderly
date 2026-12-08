@@ -88,7 +88,7 @@ async function StoreFrame({ params, children }: { params: Promise<{ slug: string
           </a>
         )}
       </div>
-      <CartDrawer storeName={store.name} storeUrl={storeUrl} whatsapp={store.whatsapp} vars={vars} />
+      <CartDrawer deliveryFeeKobo={store.deliveryFeeKobo} vars={vars} />
     </StoreProvider>
   );
 }
