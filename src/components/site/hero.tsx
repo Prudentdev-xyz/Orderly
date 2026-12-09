@@ -30,6 +30,7 @@ export function Hero() {
 
           <h1 style={{ animationDelay: "0.08s" }} className="animate-rise text-[40px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink text-balance sm:text-5xl lg:text-[64px]">
             Sell on{" "}
+            <span className="whitespace-nowrap">
             <span className="relative isolate inline-grid align-bottom">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
@@ -45,7 +46,9 @@ export function Hero() {
               </AnimatePresence>
               <span className="absolute inset-x-0 bottom-1 -z-10 h-3 rounded-full bg-signal/40 md:bottom-2 md:h-4" aria-hidden />
             </span>
-            . Run it all from one app.
+            .
+            </span>
+            <span className="block">Run it all from one app.</span>
           </h1>
 
           <p style={{ animationDelay: "0.16s" }} className="animate-rise max-w-xl text-lg leading-relaxed text-ink/70 md:text-xl">
