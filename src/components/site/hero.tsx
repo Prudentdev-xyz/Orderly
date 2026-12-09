@@ -29,7 +29,7 @@ export function Hero() {
         <div className="flex flex-col items-start gap-6">
 
           <h1 style={{ animationDelay: "0.08s" }} className="animate-rise text-[40px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink text-balance sm:text-5xl lg:text-[64px]">
-            Turn{" "}
+            Sell on{" "}
             <span className="relative isolate inline-grid align-bottom">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
@@ -44,12 +44,12 @@ export function Hero() {
                 </motion.span>
               </AnimatePresence>
               <span className="absolute inset-x-0 bottom-1 -z-10 h-3 rounded-full bg-signal/40 md:bottom-2 md:h-4" aria-hidden />
-            </span>{" "}
-            chats into paid orders.
+            </span>
+            . Run it all from one app.
           </h1>
 
           <p style={{ animationDelay: "0.16s" }} className="animate-rise max-w-xl text-lg leading-relaxed text-ink/70 md:text-xl">
-            Send the buyer an order link. They pay by card, transfer or USSD, and Orderly marks it Paid only when Paystack confirms the money. No more fake transfer screenshots.
+            Orderly is the business-in-one app for people who sell in chats, on social media and online. Share one order link and your buyer pays by card, transfer or USSD, with no account to make. The order shows Paid only when Paystack confirms it, and the money goes to your own bank account. No more fake transfer screenshots.
           </p>
 
           <div style={{ animationDelay: "0.24s" }} className="animate-rise flex w-full flex-col gap-3 sm:w-auto sm:flex-row">

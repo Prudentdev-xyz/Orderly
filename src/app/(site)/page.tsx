@@ -10,12 +10,12 @@ import { CountUp, Reveal } from "@/components/site/reveal";
 import { Faq, HOME_FAQ, faqJsonLd } from "@/components/site/faq";
 
 export const metadata: Metadata = {
-  title: { absolute: "Orderly: sell on WhatsApp and Instagram, get paid safely" },
+  title: { absolute: "Orderly: the business-in-one app for chat and social sellers" },
   description:
-    "Orderly gives Nigerian social sellers a store page, order links buyers pay in the chat, payments verified by Paystack, stock that keeps itself, and in-person sales. Free to start.",
+    "Orderly is the business-in-one app for sellers on WhatsApp, Instagram, TikTok and online: a store page, order links buyers pay with no account, payments verified by Paystack, stock, customers and in-person sales. Free to start.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Orderly: turn chats into paid orders",
+    title: "Orderly: your business in one app",
     description: "Order links, verified payments and stock that keeps itself, for sellers on WhatsApp and Instagram.",
     url: "/",
   },
